@@ -409,9 +409,11 @@ class SettingsModal {
 		window.validationManager?.setDebugMode(false);
 
 		if (this.minOfficeDaysInput) {
-			this.minOfficeDaysInput.value = "3";
+			this.minOfficeDaysInput.value = DEFAULTS.minOfficeDays.toString();
 		}
-		window.validationManager?.updateConfig({ minOfficeDaysPerWeek: 3 });
+		window.validationManager?.updateConfig({
+			minOfficeDaysPerWeek: DEFAULTS.minOfficeDays,
+		});
 
 		this.selectedPattern = [];
 		this.updatePatternSelectorUI();
@@ -469,7 +471,7 @@ class SettingsModal {
 	private applyPatternToCalendar(): number {
 		const minOfficeDays = this.minOfficeDaysInput
 			? parseInt(this.minOfficeDaysInput.value, 10)
-			: 3;
+			: DEFAULTS.minOfficeDays;
 		const officeDays = 5 - this.selectedPattern.length;
 
 		if (officeDays < minOfficeDays) {
@@ -543,7 +545,8 @@ class SettingsModal {
 		const officeDays = 5 - this.selectedPattern.length;
 		const minOfficeDays = this.minOfficeDaysInput
 			? parseInt(this.minOfficeDaysInput.value, 10)
-			: 3;
+			: DEFAULTS.minOfficeDays;
+
 		const isValid = officeDays >= minOfficeDays;
 
 		if (this.selectedPattern.length === 0) {

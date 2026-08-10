@@ -162,11 +162,9 @@ describe("validateTopKWeeks - Custom Policy", () => {
 		const customPolicy: RTOPolicyConfig = {
 			minOfficeDaysPerWeek: 4,
 			totalWeekdaysPerWeek: 5,
-			thresholdPercentage: 0.8, // 4/5 = 80%
 			rollingPeriodWeeks: 12,
 			topWeeksToCheck: 8,
 		};
-
 		const selections: DaySelection[] = [];
 		// Create 8 weeks with 2 WFH days (3 none days = 60%)
 		const weekStart = new Date(2025, 0, 6);

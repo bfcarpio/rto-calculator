@@ -568,4 +568,25 @@ describe.each([3, 4])("8/12 policy with %i-day threshold", (minDays) => {
 			expect(result.isValid).toBe(false);
 		});
 	});
+	describe("with roundPercentage: true", () => {
+		const roundingPolicy = {
+			...DEFAULT_RTO_POLICY,
+			minOfficeDaysPerWeek: minDays,
+			roundPercentage: true,
+			rollingPeriodWeeks: 12,
+			topWeeksToCheck: 8,
+		};
+
+		it("all weeks at threshold → compliant", () => {
+			const weeks = makeWeeks(START, 12, minDays);
+			const result = validateSlidingWindow(weeks, roundingPolicy);
+			expect(result.isValid).toBe(true);
+		});
+
+		it("all weeks below threshold → NOT compliant", () => {
+			const weeks = makeWeeks(START, 12, minDays - 1);
+			const result = validateSlidingWindow(weeks, roundingPolicy);
+			expect(result.isValid).toBe(false);
+		});
+	});
 });

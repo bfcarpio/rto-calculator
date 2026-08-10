@@ -142,4 +142,22 @@ describe("evaluateAllWindows", () => {
 		const result = evaluateAllWindows(weeks, policyWithRounding);
 		expect(result[0]!.isValid).toBe(true);
 	});
+	it("minDays=4 with rounding: 12 weeks of 3 days each → NOT compliant", () => {
+		// Each day is 20% of a 5-day week. 3 days = 60%. Rounded stays 60%.
+		// With minOfficeDaysPerWeek=4 (4/5 = 80%), raw 60% rounds to 60% < 80% threshold.
+		// Should be NOT compliant.
+		const policy = {
+			...DEFAULT_RTO_POLICY,
+			minOfficeDaysPerWeek: 4,
+			roundPercentage: true,
+			rollingPeriodWeeks: 12,
+			topWeeksToCheck: 8,
+		};
+		const weeks = makeWeeks(START, 12, 3);
+		const results = evaluateAllWindows(weeks, policy);
+		// All 12-week windows should be NOT compliant
+		for (const result of results) {
+			expect(result.isValid).toBe(false);
+		}
+	});
 });

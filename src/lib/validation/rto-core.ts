@@ -281,9 +281,9 @@ export function validateTopKWeeks(
 	const requiredAverage = policy.minOfficeDaysPerWeek;
 	const requiredPercentage =
 		(policy.minOfficeDaysPerWeek / policy.totalWeekdaysPerWeek) * 100;
-	const requiredAveragePercentage = policy.thresholdPercentage * 100;
-
-	const isValid = rawPercentage >= requiredAveragePercentage;
+	// Note: requiredPercentage is derived from minOfficeDaysPerWeek (line 282-283)
+	// and reused here instead of using fixed policy.thresholdPercentage
+	const isValid = rawPercentage >= requiredPercentage;
 
 	const percentageStr =
 		policy.roundPercentage !== false
@@ -303,7 +303,7 @@ export function validateTopKWeeks(
 		message,
 		averageOfficeDays,
 		averageOfficePercentage,
-		requiredAverage: policy.thresholdPercentage,
+		requiredAverage,
 		requiredPercentage,
 		weeksData: topKWeeks,
 		totalOfficeDays,
@@ -384,7 +384,8 @@ export function evaluateSingleWindow(
 	// consistency with display. This handles edge cases like 55% raw rounding
 	// to 60% — the window should pass when rounded >= threshold.
 	// Without rounding, use raw days for accuracy (handles holiday weeks correctly).
-	const requiredAveragePercentage = policy.thresholdPercentage * 100;
+	const requiredAveragePercentage =
+		(policy.minOfficeDaysPerWeek / policy.totalWeekdaysPerWeek) * 100;
 	const isValid = policy.roundPercentage
 		? averageOfficePercentage >= requiredAveragePercentage
 		: averageOfficeDays >= policy.minOfficeDaysPerWeek;
