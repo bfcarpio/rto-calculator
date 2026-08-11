@@ -6,19 +6,19 @@
  */
 
 export type {
-	HolidayType,
-	Holiday,
-	DateRange,
-	HolidayDataSourceConfig,
-	HolidayQueryOptions,
-	HolidayCheckResult,
-	HolidayQueryResult,
-	DataSourceStatus,
 	DataSourceStatistics,
+	DataSourceStatus,
+	DateRange,
+	Holiday,
+	HolidayCheckResult,
 	HolidayDataSource,
-	HolidayDataSourceFactory,
+	HolidayDataSourceConfig,
 	HolidayDataSourceErrorType,
+	HolidayDataSourceFactory,
 	HolidayDataSourceProgressCallback,
+	HolidayQueryOptions,
+	HolidayQueryResult,
+	HolidayType,
 } from "../../../types/holiday-data-source";
 
 export { isHolidayDataSource } from "../../../types/holiday-data-source";

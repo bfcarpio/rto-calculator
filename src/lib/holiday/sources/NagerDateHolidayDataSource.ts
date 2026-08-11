@@ -9,8 +9,8 @@ import type {
 	PublicHolidayV3Dto,
 	VersionApi,
 } from "nager_date_api_reference";
-import { parseLocalDate } from "../../date-helpers";
-import HolidayDataSourceStrategy from "./HolidayDataSourceStrategy";
+import { parseLocalDate } from "../../dateUtils";
+import { HolidayDataSourceStrategy } from "./HolidayDataSourceStrategy";
 import type {
 	DataSourceStatus,
 	DateRange,
@@ -33,7 +33,7 @@ interface FullConfig extends NagerDateConfig {
 	debug: boolean;
 }
 
-class NagerDateHolidayDataSource extends HolidayDataSourceStrategy {
+export class NagerDateHolidayDataSource extends HolidayDataSourceStrategy {
 	private configuration: Configuration | null = null;
 	private publicHolidayApi: PublicHolidayApi | null = null;
 	declare config: FullConfig;
@@ -430,5 +430,3 @@ class NagerDateHolidayDataSource extends HolidayDataSourceStrategy {
 		return result;
 	}
 }
-
-export default NagerDateHolidayDataSource;

@@ -2,7 +2,7 @@
  * KeyboardShortcuts - Manages keyboard shortcuts for calendar interactions
  *
  * Handles Ctrl+Z (undo) and Enter key for buttons.
- * Integrates with HistoryManager, CalendarManager, and ValidationManager.
+ * Integrates with HistoryManager, CalendarManager, and settingsStore.
  *
  * @module KeyboardShortcuts
  */
@@ -13,9 +13,10 @@ import type {
 	DateString,
 } from "../../packages/datepainter/src/types";
 import type { HistoryManager } from "../lib/history/HistoryManager";
+import { DEFAULT_POLICY, RTO_CONFIG } from "../lib/rto-config";
+import { settingsStore } from "../lib/stores/settingsStore";
 import type { ValidationConfig } from "../types/index";
 import { logger } from "../utils/logger";
-import type { ValidationManager } from "./ValidationManager";
 
 /**
  * Represents a complete snapshot of application state for undo functionality
@@ -49,9 +50,6 @@ export class KeyboardShortcuts {
 	/** Calendar manager for date and month operations */
 	private calendarManager: CalendarInstance;
 
-	/** Validation manager for validation operations */
-	private validationManager: ValidationManager;
-
 	/** Debounce timeout ID for state pushing */
 	private debounceTimeout: ReturnType<typeof setTimeout> | null = null;
 
@@ -79,13 +77,11 @@ export class KeyboardShortcuts {
 	 *
 	 * @param historyManager - HistoryManager instance for undo/redo
 	 * @param calendarManager - CalendarManager instance for calendar operations
-	 * @param validationManager - ValidationManager instance for validation operations
 	 * @throws {Error} If any manager is null or undefined
 	 */
 	constructor(
 		historyManager: HistoryManager,
 		calendarManager: CalendarInstance,
-		validationManager: ValidationManager,
 	) {
 		if (!historyManager) {
 			throw new Error("HistoryManager is required");
@@ -93,13 +89,9 @@ export class KeyboardShortcuts {
 		if (!calendarManager) {
 			throw new Error("CalendarManager is required");
 		}
-		if (!validationManager) {
-			throw new Error("ValidationManager is required");
-		}
 
 		this.historyManager = historyManager;
 		this.calendarManager = calendarManager;
-		this.validationManager = validationManager;
 	}
 
 	/**
@@ -323,7 +315,14 @@ export class KeyboardShortcuts {
 			currentMonth = new Date();
 		}
 
-		const validationConfig = this.validationManager.getConfig();
+		const settings = settingsStore.get();
+		const validationConfig: ValidationConfig = {
+			minOfficeDaysPerWeek: settings.minOfficeDays,
+			totalWeekdaysPerWeek: RTO_CONFIG.totalWeekdaysPerWeek,
+			rollingPeriodWeeks: settings.rollingWindowWeeks,
+			thresholdPercentage: DEFAULT_POLICY.thresholdPercentage,
+			debug: settings.debug,
+		};
 
 		return {
 			calendarState,
@@ -373,7 +372,11 @@ export class KeyboardShortcuts {
 				}
 			}
 
-			this.validationManager.updateConfig(snapshot.validationConfig);
+			settingsStore.set({
+				...settingsStore.get(),
+				debug: snapshot.validationConfig.debug,
+				minOfficeDays: snapshot.validationConfig.minOfficeDaysPerWeek,
+			});
 		} finally {
 			this.restoringState = false;
 			this.dispatchHistoryChanged();

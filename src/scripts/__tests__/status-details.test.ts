@@ -6,7 +6,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, test } from "vitest";
 import type { ComplianceEventData } from "../../lib/auto-compliance";
-import { parseLocalDate } from "../../lib/date-helpers";
+import { parseLocalDate } from "../../lib/dateUtils";
 import type { WindowWeekDetail } from "../../lib/validation/all-windows";
 import type { RTOPolicyConfig } from "../../lib/validation/rto-core";
 import {

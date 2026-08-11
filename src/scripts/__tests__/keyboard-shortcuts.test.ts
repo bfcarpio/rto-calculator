@@ -5,8 +5,8 @@ import type {
 	DateString,
 } from "../../../packages/datepainter/src/types";
 import { HistoryManager } from "../../lib/history/HistoryManager";
+import { settingsStore } from "../../lib/stores/settingsStore";
 import { KeyboardShortcuts } from "../keyboard-shortcuts";
-import { ValidationManager } from "../ValidationManager";
 
 vi.mock("../../utils/logger", () => ({
 	logger: {
@@ -52,7 +52,6 @@ function createMockCalendarManager(): CalendarInstance {
 describe("KeyboardShortcuts", () => {
 	let historyManager: HistoryManager;
 	let calendarManager: CalendarInstance;
-	let validationManager: ValidationManager;
 	let shortcuts: KeyboardShortcuts;
 
 	beforeEach(() => {
@@ -61,12 +60,7 @@ describe("KeyboardShortcuts", () => {
 
 		historyManager = new HistoryManager();
 		calendarManager = createMockCalendarManager();
-		validationManager = new ValidationManager();
-		shortcuts = new KeyboardShortcuts(
-			historyManager,
-			calendarManager,
-			validationManager,
-		);
+		shortcuts = new KeyboardShortcuts(historyManager, calendarManager);
 	});
 
 	afterEach(() => {
@@ -77,31 +71,20 @@ describe("KeyboardShortcuts", () => {
 	describe("constructor", () => {
 		it("should throw if historyManager is null", () => {
 			expect(
-				() =>
-					new KeyboardShortcuts(
-						null as never,
-						calendarManager,
-						validationManager,
-					),
+				() => new KeyboardShortcuts(null as never, calendarManager),
 			).toThrow("HistoryManager is required");
 		});
 
 		it("should throw if calendarManager is null", () => {
 			expect(
-				() =>
-					new KeyboardShortcuts(
-						historyManager,
-						null as never,
-						validationManager,
-					),
+				() => new KeyboardShortcuts(historyManager, null as never),
 			).toThrow("CalendarManager is required");
 		});
 
-		it("should throw if validationManager is null", () => {
+		it("should not require validationManager (removed)", () => {
 			expect(
-				() =>
-					new KeyboardShortcuts(historyManager, calendarManager, null as never),
-			).toThrow("ValidationManager is required");
+				() => new KeyboardShortcuts(historyManager, calendarManager),
+			).not.toThrow();
 		});
 	});
 
@@ -304,7 +287,7 @@ describe("KeyboardShortcuts", () => {
 
 		it("should include validation config in snapshot", () => {
 			const pushSpy = vi.spyOn(historyManager, "push");
-			validationManager.updateConfig({ minOfficeDaysPerWeek: 4 });
+			settingsStore.set({ ...settingsStore.get(), minOfficeDays: 4 });
 			shortcuts.initialize();
 
 			shortcuts.pushStateToHistory();

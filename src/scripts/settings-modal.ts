@@ -210,7 +210,7 @@ class SettingsModal {
 
 	private toggleDebugMode(): void {
 		toggleBooleanSetting(this.debugToggle, "Debug mode", (newState) => {
-			window.validationManager?.setDebugMode(newState);
+			settingsStore.set({ ...settingsStore.get(), debug: newState });
 		});
 	}
 
@@ -244,7 +244,7 @@ class SettingsModal {
 		const value = parseInt((e.target as HTMLInputElement).value, 10);
 		if (value >= 0 && value <= 5) {
 			logger.debug(`[Settings] Min office days changed to: ${value}`);
-			window.validationManager?.updateConfig({ minOfficeDaysPerWeek: value });
+			settingsStore.set({ ...settingsStore.get(), minOfficeDays: value });
 			this.saveSettingsToLocalStorage();
 		}
 	}
@@ -406,13 +406,14 @@ class SettingsModal {
 		}
 
 		setToggleState(this.debugToggle, false);
-		window.validationManager?.setDebugMode(false);
+		settingsStore.set({ ...settingsStore.get(), debug: false });
 
 		if (this.minOfficeDaysInput) {
 			this.minOfficeDaysInput.value = DEFAULTS.minOfficeDays.toString();
 		}
-		window.validationManager?.updateConfig({
-			minOfficeDaysPerWeek: DEFAULTS.minOfficeDays,
+		settingsStore.set({
+			...settingsStore.get(),
+			minOfficeDays: DEFAULTS.minOfficeDays,
 		});
 
 		this.selectedPattern = [];
@@ -565,12 +566,12 @@ class SettingsModal {
 	}
 
 	private syncSettings(): void {
-		const isDebugEnabled = window.validationManager?.getDebugMode() ?? false;
+		const isDebugEnabled = settingsStore.get().debug;
 		setToggleState(this.debugToggle, isDebugEnabled);
 
-		const config = window.validationManager?.getConfig() ?? {};
-		if (this.minOfficeDaysInput && config.minOfficeDaysPerWeek !== undefined) {
-			this.minOfficeDaysInput.value = config.minOfficeDaysPerWeek.toString();
+		const settings = settingsStore.get();
+		if (this.minOfficeDaysInput) {
+			this.minOfficeDaysInput.value = settings.minOfficeDays.toString();
 		}
 
 		// Sync color scheme dropdown
@@ -626,7 +627,7 @@ class SettingsModal {
 
 			if (this.debugToggle) {
 				setToggleState(this.debugToggle, settings.debug);
-				window.validationManager?.setDebugMode(settings.debug);
+				settingsStore.set({ ...settingsStore.get(), debug: settings.debug });
 			}
 
 			if (this.saveDataToggle) {
@@ -636,8 +637,9 @@ class SettingsModal {
 
 			if (this.minOfficeDaysInput) {
 				this.minOfficeDaysInput.value = settings.minOfficeDays.toString();
-				window.validationManager?.updateConfig({
-					minOfficeDaysPerWeek: settings.minOfficeDays,
+				settingsStore.set({
+					...settingsStore.get(),
+					minOfficeDays: settings.minOfficeDays,
 				});
 			}
 

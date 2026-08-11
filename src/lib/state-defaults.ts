@@ -42,7 +42,7 @@ export const STATE_KEYS = Object.keys(STATE_DEFAULTS) as Array<
 export function isValidDateState(
 	value: string,
 ): value is keyof typeof STATE_DEFAULTS {
-	return value in STATE_DEFAULTS;
+	return Object.hasOwn(STATE_DEFAULTS, value);
 }
 
 /** Build datepainter-compatible state config records from STATE_DEFAULTS */

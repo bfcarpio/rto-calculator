@@ -6,14 +6,15 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { settingsStore } from "../../lib/stores/settingsStore";
 
 describe("SettingIndicator - Rendering", () => {
 	beforeEach(() => {
-		// Mock ValidationManager for initial value
-		vi.stubGlobal("validationManager", {
-			getConfig: vi.fn().mockReturnValue({
-				totalWeekdaysPerWeek: 5,
-			}),
+		// Set test settings via settingsStore
+		settingsStore.set({
+			...settingsStore.get(),
+			debug: false,
+			minOfficeDays: 3,
 		});
 
 		// Set up the same HTML structure that SettingIndicator.astro renders

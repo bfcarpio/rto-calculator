@@ -5,7 +5,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import NagerDateHolidayDataSource from "../NagerDateHolidayDataSource";
+import { NagerDateHolidayDataSource } from "../NagerDateHolidayDataSource";
 
 describe("NagerDateHolidayDataSource", () => {
 	let dataSource: NagerDateHolidayDataSource;

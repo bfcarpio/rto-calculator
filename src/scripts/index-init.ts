@@ -5,12 +5,8 @@ import { isDebugEnabled, logger } from "../utils/logger";
 
 declare global {
 	interface Window {
-		validationManager?: {
-			setDebugMode(enabled: boolean): void;
-			getDebugMode(): boolean;
-			updateConfig(config: { minOfficeDaysPerWeek: number }): void;
-			getConfig(): { minOfficeDaysPerWeek?: number };
-		};
+		/** Native error logging for debugging logs */
+		error?: (message: string, ...args: unknown[]) => void;
 	}
 }
 
@@ -45,8 +41,7 @@ export function initializeIndex() {
 
 	initializeHolidayIntegration();
 
-	const debugEnabled =
-		window.validationManager?.getDebugMode() ?? isDebugEnabled();
+	const debugEnabled = isDebugEnabled();
 	if (debugEnabled) {
 		logger.debug("[Index] Calendar initialized.");
 	}
@@ -55,10 +50,6 @@ export function initializeIndex() {
 		document.addEventListener("DOMContentLoaded", dispatchCalendarLoadedEvent);
 	} else {
 		dispatchCalendarLoadedEvent();
-	}
-
-	if (debugEnabled) {
-		logger.debug("[Index] Calendar initialized.");
 	}
 }
 

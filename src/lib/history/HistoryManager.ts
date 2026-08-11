@@ -220,5 +220,3 @@ export class HistoryManager {
 		};
 	}
 }
-
-export default HistoryManager;

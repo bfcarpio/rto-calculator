@@ -5,7 +5,7 @@
  */
 
 import { logger } from "../../../utils/logger";
-import { parseLocalDate } from "../../date-helpers";
+import { parseLocalDate } from "../../dateUtils";
 import type {
 	DataSourceStatus,
 	DateRange,
@@ -18,7 +18,7 @@ import type {
 	HolidayType,
 } from "./types";
 
-abstract class HolidayDataSourceStrategy implements HolidayDataSource {
+export abstract class HolidayDataSourceStrategy implements HolidayDataSource {
 	name: string;
 	description: string;
 	config: HolidayDataSourceConfig;
@@ -457,5 +457,3 @@ abstract class HolidayDataSourceStrategy implements HolidayDataSource {
 		);
 	}
 }
-
-export default HolidayDataSourceStrategy;

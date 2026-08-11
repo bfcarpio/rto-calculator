@@ -20,14 +20,8 @@ export {
 	DEFAULT_SOLVER_CONFIG,
 	getTwoGroupCombinations,
 } from "./combination-solver";
-export {
-	BEST_WEEKS_COUNT,
-	COMPLIANCE_THRESHOLD,
-	MINIMUM_COMPLIANT_DAYS,
-	REQUIRED_OFFICE_DAYS,
-	ROLLING_WINDOW_WEEKS,
-	TOTAL_WEEK_DAYS,
-} from "./constants";
+// Config constants are now canonical in rto-config.ts
+// Import RTO_CONFIG, DEFAULT_POLICY, FRIDAY_OFFSET from "../rto-config" directly.
 export type {
 	RTOPolicyConfig,
 	SingleWindowEvaluation,

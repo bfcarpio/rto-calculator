@@ -6,7 +6,7 @@
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { HolidayDataSourceFactory } from "../HolidayDataSourceFactory";
-import NagerDateHolidayDataSource from "../NagerDateHolidayDataSource";
+import { NagerDateHolidayDataSource } from "../NagerDateHolidayDataSource";
 import type { HolidayDataSource, HolidayDataSourceConfig } from "../types";
 
 describe("HolidayDataSourceFactory", () => {

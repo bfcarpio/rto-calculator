@@ -7,13 +7,7 @@
  */
 
 import { getFullWeekDates, getStartOfWeek, isWeekday } from "../dateUtils";
-import {
-	BEST_WEEKS_COUNT,
-	COMPLIANCE_THRESHOLD,
-	MINIMUM_COMPLIANT_DAYS,
-	ROLLING_WINDOW_WEEKS,
-	TOTAL_WEEK_DAYS,
-} from "./constants";
+import { DEFAULT_POLICY, RTO_CONFIG } from "../rto-config";
 
 // ==================== Type Definitions ====================
 
@@ -48,14 +42,12 @@ export interface SlidingWindowResult {
 	windowStart: number | null;
 }
 
-// ==================== Configuration ====================
-
 export const DEFAULT_RTO_POLICY: RTOPolicyConfig = {
-	minOfficeDaysPerWeek: MINIMUM_COMPLIANT_DAYS,
-	totalWeekdaysPerWeek: TOTAL_WEEK_DAYS,
-	thresholdPercentage: COMPLIANCE_THRESHOLD,
-	rollingPeriodWeeks: ROLLING_WINDOW_WEEKS,
-	topWeeksToCheck: BEST_WEEKS_COUNT,
+	minOfficeDaysPerWeek: RTO_CONFIG.minOfficeDaysPerWeek,
+	totalWeekdaysPerWeek: RTO_CONFIG.totalWeekdaysPerWeek,
+	thresholdPercentage: DEFAULT_POLICY.thresholdPercentage,
+	rollingPeriodWeeks: DEFAULT_POLICY.rollingPeriodWeeks,
+	topWeeksToCheck: DEFAULT_POLICY.topWeeksToCheck,
 };
 
 /** Round to nearest 20% (represents whole days in a 5-day week) */
@@ -141,11 +133,6 @@ export function createDaySelection(
 		selectionType,
 	};
 }
-
-// elementToDaySelection has been moved to src/lib/dom-adapters.ts
-// to keep this module free of DOM dependencies.
-// Import from dom-adapters for backward compatibility:
-//   import { elementToDaySelection } from '../dom-adapters';
 
 // ==================== Data Processing ====================
 

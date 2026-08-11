@@ -10,11 +10,14 @@
 import type { CalendarInstance } from "../../packages/datepainter/src/types";
 import type { DayInfo, WeekInfo } from "../types/index";
 import { logger } from "../utils/logger";
-import { assertSundayMidnight } from "./date-helpers";
-import { getDateRange } from "./dateUtils";
+import {
+	assertSundayMidnight,
+	getDateRange,
+	getStartOfWeek,
+	isWeekday,
+} from "./dateUtils";
 import { getHolidayDatesForValidation } from "./holiday/CalendarHolidayIntegration";
 import { RTO_CONFIG } from "./rto-config";
-import { getStartOfWeek, isWeekday } from "./validation/rto-core";
 
 /** Number of weekdays in a standard work week */
 const WEEKDAY_COUNT = 5;

@@ -10,6 +10,9 @@
 /**
  * Default RTO configuration constants
  */
+/** Offset from week start (Sunday) to Friday */
+export const FRIDAY_OFFSET = 5;
+
 export const RTO_CONFIG = {
 	/** Minimum number of office days required per week for compliance */
 	minOfficeDaysPerWeek: 3,
@@ -21,9 +24,6 @@ export const RTO_CONFIG = {
 	DEBUG: false,
 };
 
-/**
- * Default sliding window validation policy
- */
 export const DEFAULT_POLICY = {
 	/** Minimum office days per week threshold */
 	minOfficeDaysPerWeek: RTO_CONFIG.minOfficeDaysPerWeek,
@@ -39,4 +39,10 @@ export const DEFAULT_POLICY = {
 
 	/** Number of top weeks to check for compliance */
 	topWeeksToCheck: 8,
+
+	/** Whether to round percentage display values */
+	roundPercentage: true,
+
+	/** Weekend bonus flag (for future use) */
+	weekendBonus: false,
 };

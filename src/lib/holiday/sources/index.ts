@@ -1,6 +1,6 @@
-import HolidayDataSourceFactory from "./HolidayDataSourceFactory";
-import HolidayDataSourceStrategy from "./HolidayDataSourceStrategy";
-import NagerDateHolidayDataSource from "./NagerDateHolidayDataSource";
+import { HolidayDataSourceFactory } from "./HolidayDataSourceFactory";
+import { HolidayDataSourceStrategy } from "./HolidayDataSourceStrategy";
+import { NagerDateHolidayDataSource } from "./NagerDateHolidayDataSource";
 import type {
 	DataSourceStatus,
 	DateRange,

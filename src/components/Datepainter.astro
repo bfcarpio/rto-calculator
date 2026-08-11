@@ -93,13 +93,6 @@ const {
   // Import history and keyboard shortcuts
   import { HistoryManager } from '../lib/history/HistoryManager';
   import { KeyboardShortcuts } from '../scripts/keyboard-shortcuts';
-  import validationManager from '../scripts/ValidationManager';
-  import { logger } from '../utils/logger';
-
-  // Guard clause: ensure ValidationManager is available at module level
-  if (!validationManager) {
-    logger.error('ValidationManager not available');
-  }
 
   /**
    * Disable dates outside the allowed range
@@ -172,11 +165,6 @@ const {
       throw new Error('Datepainter container not found');
     }
 
-    // Guard clause: ensure ValidationManager is available
-    if (!validationManager) {
-      throw new Error('ValidationManager not found');
-    }
-
     // Get the date range for the calendar
     const dateRange = getDateRange();
 
@@ -218,11 +206,10 @@ const {
     // Initialize HistoryManager with max stack of 10
     const historyManager = new HistoryManager(10);
 
-    // Initialize KeyboardShortcuts with HistoryManager, CalendarManager, and ValidationManager
+    // Initialize KeyboardShortcuts with HistoryManager and CalendarManager
     const keyboardShortcuts = new KeyboardShortcuts(
       historyManager,
       calendarManager,
-      validationManager,
     );
     keyboardShortcuts.initialize();
     window.__keyboardShortcutsInstance = keyboardShortcuts;

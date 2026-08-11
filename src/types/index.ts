@@ -174,7 +174,7 @@ export interface CalendarState {
 
 /**
  * Validation configuration options
- * Used by ValidationManager for UI settings and HistoryManager for undo snapshots
+ * Used by HistoryManager for undo snapshots and settingsStore for UI settings
  */
 export interface ValidationConfig {
 	minOfficeDaysPerWeek: number;

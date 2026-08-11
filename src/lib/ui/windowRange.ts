@@ -5,9 +5,8 @@
  * satisfy the `{weekStart: Date}` shape structurally — no adapter code needed.
  */
 
-import { assertSundayMidnight } from "../date-helpers";
-import { fmtShort } from "../dateUtils";
-import { FRIDAY_OFFSET } from "../validation/constants";
+import { assertSundayMidnight, fmtShort } from "../dateUtils";
+import { FRIDAY_OFFSET } from "../rto-config";
 
 /**
  * Compute the Friday end date of a window given its weeks.

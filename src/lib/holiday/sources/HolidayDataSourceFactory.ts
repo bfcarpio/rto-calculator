@@ -5,7 +5,7 @@
  */
 
 import { logger } from "../../../utils/logger";
-import NagerDateHolidayDataSource from "./NagerDateHolidayDataSource";
+import { NagerDateHolidayDataSource } from "./NagerDateHolidayDataSource";
 import type {
 	DataSourceStatus,
 	HolidayDataSource,
@@ -352,5 +352,3 @@ export class HolidayDataSourceFactory {
 		HolidayDataSourceFactory._instance = null;
 	}
 }
-
-export default HolidayDataSourceFactory;

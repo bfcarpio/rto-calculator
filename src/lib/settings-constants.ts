@@ -6,11 +6,7 @@
  * to eliminate the dependency on localStorage-based reads/writes.
  */
 
-import {
-	BEST_WEEKS_COUNT,
-	MINIMUM_COMPLIANT_DAYS,
-	ROLLING_WINDOW_WEEKS,
-} from "./validation/constants";
+import { DEFAULT_POLICY, RTO_CONFIG } from "./rto-config";
 
 export const SETTINGS_KEY = "rto-calculator-settings";
 
@@ -36,9 +32,9 @@ export interface AppSettings {
 export const DEFAULTS: AppSettings = {
 	debug: false,
 	saveData: false,
-	minOfficeDays: MINIMUM_COMPLIANT_DAYS,
-	rollingWindowWeeks: ROLLING_WINDOW_WEEKS,
-	bestWeeksCount: BEST_WEEKS_COUNT,
+	minOfficeDays: RTO_CONFIG.minOfficeDaysPerWeek,
+	rollingWindowWeeks: DEFAULT_POLICY.rollingPeriodWeeks,
+	bestWeeksCount: DEFAULT_POLICY.topWeeksToCheck,
 	sickDaysPenalize: true,
 	holidayPenalize: true,
 	weekendBonus: false,

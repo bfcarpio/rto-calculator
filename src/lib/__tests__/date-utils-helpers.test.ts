@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
 	assertSundayMidnight,
-	formatDate,
+	formatLocalDate,
 	parseLocalDate,
-} from "../date-helpers";
+} from "../dateUtils";
 
 describe("parseLocalDate", () => {
 	it("should parse YYYY-MM-DD as local midnight, not UTC midnight", () => {
@@ -84,23 +84,23 @@ describe("assertSundayMidnight", () => {
 describe("formatDate", () => {
 	it("should format a Date as YYYY-MM-DD using local time", () => {
 		const date = new Date(2025, 2, 22); // March 22, 2025 local
-		expect(formatDate(date)).toBe("2025-03-22");
+		expect(formatLocalDate(date)).toBe("2025-03-22");
 	});
 
 	it("should pad single-digit months and days", () => {
 		const date = new Date(2025, 0, 5); // January 5, 2025 local
-		expect(formatDate(date)).toBe("2025-01-05");
+		expect(formatLocalDate(date)).toBe("2025-01-05");
 	});
 
 	it("should handle December 31", () => {
 		const date = new Date(2024, 11, 31); // December 31, 2024 local
-		expect(formatDate(date)).toBe("2024-12-31");
+		expect(formatLocalDate(date)).toBe("2024-12-31");
 	});
 
 	it("should not shift dates like toISOString does in negative-UTC timezones", () => {
 		// Create a date at local midnight — formatDate should preserve the local date
 		const date = new Date(2025, 2, 22); // Sun Mar 22 local midnight
-		const formatted = formatDate(date);
+		const formatted = formatLocalDate(date);
 		// The formatted string should always match the local date components
 		expect(formatted).toBe("2025-03-22");
 		// Verify it matches what we'd expect from local getters
@@ -112,6 +112,6 @@ describe("formatDate", () => {
 	it("should round-trip with parseLocalDate", () => {
 		const original = "2025-07-04";
 		const parsed = parseLocalDate(original);
-		expect(formatDate(parsed)).toBe(original);
+		expect(formatLocalDate(parsed)).toBe(original);
 	});
 });

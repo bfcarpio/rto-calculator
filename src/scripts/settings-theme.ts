@@ -7,7 +7,6 @@
  * @module settings-theme
  */
 
-import { settingsStore } from "../lib/stores/settingsStore";
 import { getColorScheme, setColorScheme } from "../lib/themeManager";
 
 /**
@@ -41,11 +40,6 @@ export function applyColorSchemeChange(colorSchemeValue: string): void {
 	}
 
 	setColorScheme(colorSchemeValue as ColorScheme);
-
-	// Persist the color scheme in settings store
-	settingsStore.set({
-		...settingsStore.get(),
-	});
 }
 
 /**

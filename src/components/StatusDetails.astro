@@ -2,13 +2,22 @@
 // StatusDetails.astro - Display compliance status, capacity, and non-compliant weeks
 // Dynamic client-side component that reads from datepainter API
 
-import { validationManager } from "../scripts/ValidationManager";
+import { DEFAULT_POLICY, RTO_CONFIG } from "../lib/rto-config";
+import { settingsStore } from "../lib/stores/settingsStore";
+import type { ValidationConfig } from "../types/index";
 import ComplianceLabel from "./ComplianceLabel.astro";
 import SettingIndicator from "./SettingIndicator.astro";
 import WeekSummary from "./WeekSummary.astro";
 import WindowBreakdown from "./WindowBreakdown.astro";
 
-const config = validationManager?.getConfig?.() ?? {};
+const settings = settingsStore.get();
+const config: ValidationConfig = {
+	minOfficeDaysPerWeek: settings.minOfficeDays,
+	totalWeekdaysPerWeek: RTO_CONFIG.totalWeekdaysPerWeek,
+	rollingPeriodWeeks: settings.rollingWindowWeeks,
+	thresholdPercentage: DEFAULT_POLICY.thresholdPercentage,
+	debug: settings.debug,
+};
 ---
 
 <div class="status-details">

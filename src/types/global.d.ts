@@ -7,7 +7,6 @@ import type { Country } from "../lib/holiday/data/countries";
 import type { HolidayManager } from "../lib/holiday/HolidayManager";
 import type { CalendarEventManager } from "../scripts/eventHandlers";
 import type { KeyboardShortcuts } from "../scripts/keyboard-shortcuts";
-import type { ValidationManager } from "../scripts/ValidationManager";
 
 declare global {
 	interface Window {
@@ -45,7 +44,6 @@ declare global {
 		/**
 		 * Validation manager for settings integration
 		 */
-		validationManager?: ValidationManager;
 
 		/**
 		 * Storage manager for data-saving settings

@@ -337,13 +337,8 @@ function initAutoCompliance(): void {
 }
 
 // Auto-initialize when module is imported (skip in test environments)
-// Check for Vitest by looking for its globals
-const isTestEnvironment =
-	(typeof globalThis !== "undefined" && Object.hasOwn(globalThis, "vi")) ||
-	(typeof globalThis !== "undefined" &&
-		(globalThis as unknown as { __vitest__?: boolean }).__vitest__ === true);
-
-if (!isTestEnvironment) {
+/** Explicit initialization — call from the page script, not on import. */
+export function init(): void {
 	if (document.readyState === "loading") {
 		document.addEventListener("DOMContentLoaded", initAutoCompliance);
 	} else {

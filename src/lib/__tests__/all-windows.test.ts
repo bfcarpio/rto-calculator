@@ -15,8 +15,9 @@ import {
 	makeSchedule,
 	makeWeeks,
 } from "../../utils/astro/__tests__/testHelpers";
+import { FRIDAY_OFFSET } from "../rto-config";
 import { evaluateAllWindows } from "../validation/all-windows";
-import { FRIDAY_OFFSET } from "../validation/constants";
+
 import {
 	DEFAULT_RTO_POLICY,
 	evaluateSingleWindow,

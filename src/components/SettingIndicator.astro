@@ -1,5 +1,6 @@
 ---
-import { validationManager } from "../scripts/ValidationManager";
+import { DEFAULT_POLICY, RTO_CONFIG } from "../lib/rto-config";
+import { settingsStore } from "../lib/stores/settingsStore";
 import type { ValidationConfig } from "../types/index";
 
 export type SettingKey = keyof ValidationConfig;
@@ -11,8 +12,15 @@ interface Props {
 
 const { settingKey, label } = Astro.props as unknown as Props;
 
-const initialConfig = validationManager?.getConfig?.() ?? {};
-const initialValue = (initialConfig as ValidationConfig)[settingKey];
+const settings = settingsStore.get();
+const initialConfig: ValidationConfig = {
+	minOfficeDaysPerWeek: settings.minOfficeDays,
+	totalWeekdaysPerWeek: RTO_CONFIG.totalWeekdaysPerWeek,
+	rollingPeriodWeeks: settings.rollingWindowWeeks,
+	thresholdPercentage: DEFAULT_POLICY.thresholdPercentage,
+	debug: settings.debug,
+};
+const initialValue = initialConfig[settingKey];
 
 const uid = Math.random().toString(36).slice(2, 8);
 const valueElId = `setting-indicator-value-${settingKey}-${uid}`;

@@ -162,6 +162,7 @@ describe("validateTopKWeeks - Custom Policy", () => {
 		const customPolicy: RTOPolicyConfig = {
 			minOfficeDaysPerWeek: 4,
 			totalWeekdaysPerWeek: 5,
+			thresholdPercentage: 0.4,
 			rollingPeriodWeeks: 12,
 			topWeeksToCheck: 8,
 		};

@@ -3,7 +3,7 @@
  * Handles auto-saving and loading of calendar selections
  */
 
-import { formatDate } from "../lib/date-helpers";
+import { formatLocalDate } from "../lib/dateUtils";
 import { logger } from "../utils/logger";
 import {
 	clearSelectedDates,
@@ -40,7 +40,7 @@ function getSelectedDatesFromDOM(): Map<string, string> {
 
 		// Create local-safe date string (avoids UTC timezone shift)
 		const date = new Date(year, month, day);
-		const isoString = formatDate(date);
+		const isoString = formatLocalDate(date);
 		if (!isoString || !selectionType) {
 			return;
 		}
@@ -78,7 +78,7 @@ function applySelectionsToDOM(savedDates: Map<string, string>): void {
 
 		// Create local-safe date string to match saved format
 		const date = new Date(year, month, day);
-		const isoString = formatDate(date);
+		const isoString = formatLocalDate(date);
 
 		// Check if this date has a saved selection
 		if (savedDates.has(isoString)) {

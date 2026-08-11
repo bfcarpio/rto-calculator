@@ -2,6 +2,7 @@
  * @vitest-environment jsdom
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { settingsStore } from "../../lib/stores/settingsStore";
 
 // Mock the complianceStore nanostore
 vi.mock("../../lib/stores/complianceStore", () => ({
@@ -24,15 +25,14 @@ describe("ComplianceLabel", () => {
 		vi.clearAllMocks();
 		document.body.innerHTML = "";
 
-		// Setup mock validation manager
-		(globalThis as any).validationManager = {
-			getConfig: () => ({
-				minOfficeDaysPerWeek: 2,
-				rollingPeriodWeeks: 12,
-				topWeeksToCheck: 8,
-				roundPercentage: false,
-			}),
-		};
+		// Setup test settings via settingsStore
+		settingsStore.set({
+			...settingsStore.get(),
+			minOfficeDays: 2,
+			rollingWindowWeeks: 12,
+			bestWeeksCount: 8,
+			roundPercentage: false,
+		});
 	});
 
 	afterEach(() => {

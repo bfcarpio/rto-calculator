@@ -10,9 +10,9 @@
 
 import type { WeekInfo } from "../types/index";
 import { convertWeeksToCompliance } from "./calendar-data-reader";
+import { FRIDAY_OFFSET } from "./rto-config";
 import { buildWindowRangeLabel } from "./ui/windowRange";
 import type { WindowSummary } from "./validation/all-windows";
-import { FRIDAY_OFFSET } from "./validation/constants";
 import type { RTOPolicyConfig } from "./validation/rto-core";
 import {
 	buildComplianceMessage,

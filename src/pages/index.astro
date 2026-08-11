@@ -7,7 +7,6 @@ import SettingsModal from "../components/SettingsModal.astro";
 import ShortcutsModal from "../components/ShortcutsModal.astro";
 import StatusDetails from "../components/StatusDetails.astro";
 import StatusLegend from "../components/StatusLegend.astro";
-// import SummaryBar from "../components/SummaryBar.astro";
 import WeekdaySelector from "../components/WeekdaySelector.astro";
 import WindowExplorer from "../components/WindowExplorer.astro";
 import Layout from "../layouts/Layout.astro";
@@ -98,7 +97,6 @@ const description =
 
 	<!-- Summary Bar with Quick Actions -->
 	<!-- <div class="container">
-		<SummaryBar />
 	</div> -->
 
 	<!-- Single responsive layout: side-by-side on desktop, stacked on mobile -->
@@ -330,8 +328,9 @@ const description =
 </style>
 
 <script>
-	// Import auto-compliance to initialize the singleton
-	import '../lib/auto-compliance';
+	// Initialize auto-compliance explicitly
+	import { init as initAutoCompliance } from '../lib/auto-compliance';
+	initAutoCompliance();
 
 	/**
 	 * Wire up settings button to open modal

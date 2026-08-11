@@ -10,7 +10,7 @@ import type {
 	Holiday,
 	HolidayDataSource,
 } from "../../types/holiday-data-source";
-import { parseLocalDate } from "../date-helpers";
+import { parseLocalDate } from "../dateUtils";
 import { HolidayManager } from "../holiday/HolidayManager";
 import { HolidayDataSourceFactory } from "../holiday/sources";
 
