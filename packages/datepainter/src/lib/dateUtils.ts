@@ -6,7 +6,6 @@
  * for backward compatibility with existing consumers.
  */
 import {
-	addDays as dfAddDays,
 	getDaysInMonth as dfGetDaysInMonth,
 	format,
 	getWeek,
@@ -105,7 +104,9 @@ export function getWeekNumber(date: Date): number {
  * @returns A new Date object representing the calculated date
  */
 export function addDays(date: Date, days: number): Date {
-	return dfAddDays(date, days);
+	const result = new Date(date);
+	result.setDate(result.getDate() + days);
+	return result;
 }
 
 /**
