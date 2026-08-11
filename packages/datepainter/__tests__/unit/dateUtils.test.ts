@@ -5,9 +5,9 @@ import {
 	getDaysInMonth,
 	getFirstDayOfMonth,
 	getWeekNumber,
-	addDays,
 	isWeekday,
 } from "../../src/lib/dateUtils";
+import { addDays as dfAddDays } from "date-fns";
 
 describe("dateUtils", () => {
 	describe("formatDate", () => {
@@ -134,28 +134,28 @@ describe("dateUtils", () => {
 	describe("addDays", () => {
 		it("should add days to date", () => {
 			const date = new Date(2026, 1, 6);
-			const result = addDays(date, 5);
+			const result = dfAddDays(date, 5);
 			expect(result.getDate()).toBe(11);
 			expect(result.getMonth()).toBe(1);
 		});
 
 		it("should subtract days from date", () => {
 			const date = new Date(2026, 1, 10);
-			const result = addDays(date, -3);
+			const result = dfAddDays(date, -3);
 			expect(result.getDate()).toBe(7);
 			expect(result.getMonth()).toBe(1);
 		});
 
 		it("should handle month boundary when adding days", () => {
 			const date = new Date(2026, 0, 31);
-			const result = addDays(date, 1);
+			const result = dfAddDays(date, 1);
 			expect(result.getDate()).toBe(1);
 			expect(result.getMonth()).toBe(1);
 		});
 
 		it("should handle year boundary when adding days", () => {
 			const date = new Date(2025, 11, 31);
-			const result = addDays(date, 1);
+			const result = dfAddDays(date, 1);
 			expect(result.getDate()).toBe(1);
 			expect(result.getMonth()).toBe(0);
 			expect(result.getFullYear()).toBe(2026);
@@ -163,7 +163,7 @@ describe("dateUtils", () => {
 
 		it("should not mutate original date", () => {
 			const date = new Date(2026, 1, 6);
-			addDays(date, 5);
+			dfAddDays(date, 5);
 			expect(date.getDate()).toBe(6);
 		});
 	});

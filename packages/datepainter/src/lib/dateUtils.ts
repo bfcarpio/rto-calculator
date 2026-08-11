@@ -93,21 +93,7 @@ export function getWeekNumber(date: Date): number {
 	return getWeek(date, { weekStartsOn: 0 });
 }
 
-/**
- * Adds days to a date
- *
- * Creates a new Date object with the specified number of days added.
- * Does not mutate the original date object.
- *
- * @param date - The original date
- * @param days - The number of days to add (can be negative)
- * @returns A new Date object representing the calculated date
- */
-export function addDays(date: Date, days: number): Date {
-	const result = new Date(date);
-	result.setDate(result.getDate() + days);
-	return result;
-}
+
 
 /**
  * Checks whether a date falls on a weekday (Monday–Friday)
