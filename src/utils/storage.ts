@@ -4,6 +4,7 @@
  */
 
 import type { CalendarState, UserPreferences } from "../types";
+import type { Timezone } from "../lib/validation/constrained-types";
 import { logger } from "./logger";
 
 const STORAGE_KEYS = {
@@ -80,7 +81,7 @@ export function loadUserPreferences(): UserPreferences {
 		theme: "light",
 		colorScheme: "tol-muted-light",
 		language: "en",
-		timezone: "UTC",
+		timezone: "UTC" as Timezone,
 		firstDayOfWeek: 0,
 		defaultPattern: null,
 	};

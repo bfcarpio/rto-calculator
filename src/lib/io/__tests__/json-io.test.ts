@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mockCalendarInstance } from "../../../utils/astro/__tests__/testHelpers";
+import type { WeekCount } from "../../validation/constrained-types";
 import { settingsStore } from "../../stores/settingsStore";
 import { validateExportData } from "../schema";
 
@@ -75,8 +76,8 @@ describe("exportJSON", () => {
 			debug: false,
 			saveData: true,
 			minOfficeDays: 3,
-			rollingWindowWeeks: 16,
-			bestWeeksCount: 10,
+			rollingWindowWeeks: 16 as WeekCount,
+			bestWeeksCount: 10 as WeekCount,
 			sickDaysPenalize: true,
 			holidayPenalize: true,
 			weekendBonus: false,

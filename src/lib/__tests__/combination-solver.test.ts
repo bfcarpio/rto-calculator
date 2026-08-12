@@ -15,6 +15,10 @@ import {
 	getTwoGroupCombinations,
 	type SolverConfig,
 } from "../validation/combination-solver";
+import type {
+	DaysPerWeek,
+	WeekCount,
+} from "../validation/constrained-types";
 import {
 	DEFAULT_RTO_POLICY,
 	type RTOPolicyConfig,
@@ -48,10 +52,10 @@ function distributionToWeeks(
 			weeks.push({
 				weekNumber: weekNum + 1,
 				weekStart,
-				officeDays,
-				totalDays: config.totalWeekdays,
-				oofDays: wfhDays,
-				wfhDays,
+				officeDays: officeDays as DaysPerWeek,
+				totalDays: config.totalWeekdays as DaysPerWeek,
+				oofDays: wfhDays as DaysPerWeek,
+				wfhDays: wfhDays as DaysPerWeek,
 				isCompliant: officeDays >= config.minOfficeDays,
 				status: officeDays >= config.minOfficeDays ? "compliant" : "violation",
 			});
@@ -65,10 +69,10 @@ function distributionToWeeks(
 function configToPolicy(config: SolverConfig): RTOPolicyConfig {
 	return {
 		...DEFAULT_RTO_POLICY,
-		minOfficeDaysPerWeek: config.minOfficeDays,
-		totalWeekdaysPerWeek: config.totalWeekdays,
-		rollingPeriodWeeks: config.windowSize,
-		topWeeksToCheck: config.bestWeeksCount,
+		minOfficeDaysPerWeek: config.minOfficeDays as DaysPerWeek,
+		totalWeekdaysPerWeek: config.totalWeekdays as 5,
+		rollingPeriodWeeks: config.windowSize as WeekCount,
+		topWeeksToCheck: config.bestWeeksCount as WeekCount,
 	};
 }
 

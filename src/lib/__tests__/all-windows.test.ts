@@ -15,6 +15,7 @@ import {
 	makeSchedule,
 	makeWeeks,
 } from "../../utils/astro/__tests__/testHelpers";
+import type { DaysPerWeek, WeekCount } from "../validation/constrained-types";
 import { FRIDAY_OFFSET } from "../rto-config";
 import { evaluateAllWindows } from "../validation/all-windows";
 
@@ -149,10 +150,10 @@ describe("evaluateAllWindows", () => {
 		// Should be NOT compliant.
 		const policy = {
 			...DEFAULT_RTO_POLICY,
-			minOfficeDaysPerWeek: 4,
+			minOfficeDaysPerWeek: 4 as DaysPerWeek,
 			roundPercentage: true,
-			rollingPeriodWeeks: 12,
-			topWeeksToCheck: 8,
+			rollingPeriodWeeks: 12 as WeekCount,
+			topWeeksToCheck: 8 as WeekCount,
 		};
 		const weeks = makeWeeks(START, 12, 3);
 		const results = evaluateAllWindows(weeks, policy);

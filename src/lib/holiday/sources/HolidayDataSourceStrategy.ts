@@ -6,6 +6,7 @@
 
 import { logger } from "../../../utils/logger";
 import { parseLocalDate } from "../../dateUtils";
+import type { CountryCode } from "../../validation/constrained-types";
 import type {
 	DataSourceStatus,
 	DateRange,
@@ -405,7 +406,7 @@ export abstract class HolidayDataSourceStrategy implements HolidayDataSource {
 			date: dateValue,
 			localName: apiHoliday.localName,
 			name: apiHoliday.name,
-			countryCode: apiHoliday.countryCode,
+			countryCode: apiHoliday.countryCode as CountryCode,
 			types: (apiHoliday.types ?? []) as HolidayType[],
 		};
 

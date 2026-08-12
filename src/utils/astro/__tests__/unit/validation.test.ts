@@ -7,6 +7,7 @@
  */
 
 import { describe, expect, it, test } from "vitest";
+import type { WeekCount } from "../../../../lib/validation/constrained-types";
 import {
 	calculateOfficeDaysInWeek,
 	calculateWeekCompliance,
@@ -33,6 +34,7 @@ import {
 	SCENARIO_EMPTY_SELECTIONS,
 	SCENARIO_ONE_BAD_WEEK,
 } from "../fixtures";
+import { makeStandard8of12Fixture } from "../testHelpers";
 
 // ============================================================================
 // Validation Tests Using Fixtures
@@ -163,8 +165,8 @@ describe("validateTopKWeeks - Custom Policy", () => {
 			minOfficeDaysPerWeek: 4,
 			totalWeekdaysPerWeek: 5,
 			thresholdPercentage: 0.4,
-			rollingPeriodWeeks: 12,
-			topWeeksToCheck: 8,
+			rollingPeriodWeeks: 12 as WeekCount,
+			topWeeksToCheck: 8 as WeekCount,
 		};
 		const selections: DaySelection[] = [];
 		// Create 8 weeks with 2 WFH days (3 none days = 60%)
@@ -256,29 +258,7 @@ describe("validateTopKWeeks - Message Generation", () => {
 
 describe("validateTopKWeeks - Integration Tests", () => {
 	it("should handle realistic multi-week scenario", () => {
-		const selections: DaySelection[] = [
-			// Week 1: 2 WFH (3 none)
-			createDaySelection(2025, 0, 6, "out-of-office"),
-			createDaySelection(2025, 0, 7, "out-of-office"),
-
-			// Week 2: 1 WFH (4 none)
-			createDaySelection(2025, 0, 13, "out-of-office"),
-
-			// Week 3: 3 WFH (2 none)
-			createDaySelection(2025, 0, 20, "out-of-office"),
-			createDaySelection(2025, 0, 21, "out-of-office"),
-			createDaySelection(2025, 0, 22, "out-of-office"),
-
-			// Week 4-8: 2 WFH each (3 none)
-			createDaySelection(2025, 0, 27, "out-of-office"),
-			createDaySelection(2025, 0, 28, "out-of-office"),
-			createDaySelection(2025, 1, 3, "out-of-office"),
-			createDaySelection(2025, 1, 4, "out-of-office"),
-			createDaySelection(2025, 1, 10, "out-of-office"),
-			createDaySelection(2025, 1, 11, "out-of-office"),
-			createDaySelection(2025, 1, 17, "out-of-office"),
-			createDaySelection(2025, 1, 18, "out-of-office"),
-		];
+		const selections = makeStandard8of12Fixture();
 
 		const result = validateTopKWeeks(selections, new Date(2025, 0, 1));
 

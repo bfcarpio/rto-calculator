@@ -20,6 +20,14 @@ import {
 	isHolidayDataSource,
 } from "./holiday-data-source";
 
+import type {
+	CompliancePercent,
+	DaysPerWeek,
+	DayOfWeek,
+	Timezone,
+	WeekCount,
+} from "../lib/validation/constrained-types";
+
 // Re-export types
 export type {
 	HolidayType,
@@ -81,9 +89,9 @@ export type WeekStatus =
  */
 export interface WeekData {
 	startDate: Date;
-	officeDays: number;
-	totalDays: number;
-	compliance: number;
+	officeDays: DaysPerWeek;
+	totalDays: DaysPerWeek;
+	compliance: CompliancePercent;
 	violations: string[];
 }
 
@@ -95,13 +103,13 @@ export interface WeekInfo {
 	weekStart: Date;
 	weekNumber: number;
 	days: DayInfo[];
-	oofCount: number;
-	holidayCount: number;
-	sickCount: number;
-	officeDays: number;
-	totalDays: number;
-	oofDays: number;
-	wfhCount: number;
+	oofCount: DaysPerWeek;
+	holidayCount: DaysPerWeek;
+	sickCount: DaysPerWeek;
+	officeDays: DaysPerWeek;
+	totalDays: DaysPerWeek;
+	oofDays: DaysPerWeek;
+	wfhCount: DaysPerWeek;
 	isCompliant: boolean;
 	isUnderEvaluation: boolean;
 	status: WeekStatus;
@@ -151,9 +159,9 @@ export interface UserPreferences {
 		| "tol-muted-light"
 		| "tol-muted-dark";
 	language: string;
-	timezone: string;
-	firstDayOfWeek: number;
-	defaultPattern: number[] | null; // Array of day indices [0-6] to always select
+	timezone: Timezone;
+	firstDayOfWeek: 0 | 1;
+	defaultPattern: DayOfWeek[] | null; // Array of day indices [0-6] to always select
 }
 
 /**
@@ -177,9 +185,9 @@ export interface CalendarState {
  * Used by HistoryManager for undo snapshots and settingsStore for UI settings
  */
 export interface ValidationConfig {
-	minOfficeDaysPerWeek: number;
-	totalWeekdaysPerWeek: number;
-	rollingPeriodWeeks: number;
+	minOfficeDaysPerWeek: DaysPerWeek;
+	totalWeekdaysPerWeek: 5;
+	rollingPeriodWeeks: WeekCount;
 	thresholdPercentage: number;
 	debug: boolean;
 }

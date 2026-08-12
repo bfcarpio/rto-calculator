@@ -7,23 +7,29 @@
  */
 
 import { DEFAULT_POLICY, RTO_CONFIG } from "./rto-config";
+import type {
+	CountryCode,
+	DaysPerWeek,
+	DayOfWeek,
+	WeekCount,
+} from "./validation/constrained-types";
 
 export const SETTINGS_KEY = "rto-calculator-settings";
 
 export interface AppSettings {
 	debug: boolean;
 	saveData: boolean;
-	minOfficeDays: number;
-	rollingWindowWeeks: number;
-	bestWeeksCount: number;
+	minOfficeDays: DaysPerWeek;
+	rollingWindowWeeks: WeekCount;
+	bestWeeksCount: WeekCount;
 	sickDaysPenalize: boolean;
 	holidayPenalize: boolean;
 	weekendBonus: boolean;
 	startingWeek: string | null;
-	defaultPattern: number[] | null;
+	defaultPattern: DayOfWeek[] | null;
 	roundPercentage: boolean;
 	holidays: {
-		countryCode: string | null;
+		countryCode: CountryCode | null;
 		holidaysAsOOF: boolean;
 		companyName?: string | null;
 	};

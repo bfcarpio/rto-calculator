@@ -7,6 +7,8 @@
  * @module rto-config
  */
 
+import type { WeekCount } from "./validation/constrained-types";
+
 /**
  * Default RTO configuration constants
  */
@@ -22,7 +24,7 @@ export const RTO_CONFIG = {
 
 	/** Debug mode flag for verbose logging */
 	DEBUG: false,
-};
+} as const;
 
 export const DEFAULT_POLICY = {
 	/** Minimum office days per week threshold */
@@ -35,10 +37,10 @@ export const DEFAULT_POLICY = {
 	thresholdPercentage: 0.6,
 
 	/** Rolling period in weeks for sliding window validation */
-	rollingPeriodWeeks: 12,
+	rollingPeriodWeeks: 12 as WeekCount,
 
 	/** Number of top weeks to check for compliance */
-	topWeeksToCheck: 8,
+	topWeeksToCheck: 8 as WeekCount,
 
 	/** Whether to round percentage display values */
 	roundPercentage: true,

@@ -13,6 +13,12 @@ import { isAutoComplianceReady } from "../lib/auto-compliance";
 import { getDateRange } from "../lib/dateUtils";
 import { DEFAULTS } from "../lib/settings-constants";
 import { settingsStore } from "../lib/stores/settingsStore";
+import type {
+	CountryCode,
+	DaysPerWeek,
+	DayOfWeek,
+	WeekCount,
+} from "../lib/validation/constrained-types";
 import { getStartOfWeek } from "../lib/validation/rto-core";
 import { announceToScreenReader } from "../utils/accessibility";
 import { logger } from "../utils/logger";
@@ -244,7 +250,7 @@ class SettingsModal {
 		const value = parseInt((e.target as HTMLInputElement).value, 10);
 		if (value >= 0 && value <= 5) {
 			logger.debug(`[Settings] Min office days changed to: ${value}`);
-			settingsStore.set({ ...settingsStore.get(), minOfficeDays: value });
+			settingsStore.set({ ...settingsStore.get(), minOfficeDays: value as DaysPerWeek });
 			this.saveSettingsToLocalStorage();
 		}
 	}
@@ -586,20 +592,20 @@ class SettingsModal {
 			...settingsStore.get(),
 			debug: readToggleState(this.debugToggle),
 			saveData: readToggleState(this.saveDataToggle),
-			minOfficeDays: this.minOfficeDaysInput
+			minOfficeDays: (this.minOfficeDaysInput
 				? parseInt(this.minOfficeDaysInput.value, 10)
-				: DEFAULTS.minOfficeDays,
-			rollingWindowWeeks: this.rollingWindowInput
+				: DEFAULTS.minOfficeDays) as DaysPerWeek,
+			rollingWindowWeeks: (this.rollingWindowInput
 				? parseInt(this.rollingWindowInput.value, 10)
-				: DEFAULTS.rollingWindowWeeks,
-			bestWeeksCount: this.bestWeeksInput
+				: DEFAULTS.rollingWindowWeeks) as WeekCount,
+			bestWeeksCount: (this.bestWeeksInput
 				? parseInt(this.bestWeeksInput.value, 10)
-				: DEFAULTS.bestWeeksCount,
+				: DEFAULTS.bestWeeksCount) as WeekCount,
 			startingWeek: this.startingWeekSelect?.value || null,
 			defaultPattern:
-				this.selectedPattern.length > 0 ? [...this.selectedPattern] : null,
+				this.selectedPattern.length > 0 ? ([...this.selectedPattern] as DayOfWeek[]) : null,
 			holidays: {
-				countryCode: this.countrySelect?.value ?? null,
+				countryCode: (this.countrySelect?.value ?? null) as CountryCode | null,
 				holidaysAsOOF: readToggleState(this.holidayOofToggle),
 			},
 			sickDaysPenalize: !readToggleState(this.sickPenalizeToggle)

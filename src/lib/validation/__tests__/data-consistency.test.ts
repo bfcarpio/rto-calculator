@@ -19,6 +19,7 @@ import {
 import { fmtShort } from "../../dateUtils";
 import { buildWindowEnd, buildWindowRangeLabel } from "../../ui/windowRange";
 import { evaluateAllWindows } from "../all-windows";
+import type { DaysPerWeek } from "../constrained-types";
 import {
 	DEFAULT_RTO_POLICY,
 	evaluateSingleWindow,
@@ -111,10 +112,10 @@ describe("Data consistency: evaluateAllWindows vs validateSlidingWindow", () => 
 			weeks.push({
 				weekNumber: i + 1,
 				weekStart: ws,
-				officeDays: od,
-				totalDays: 5,
-				oofDays: 5 - od,
-				wfhDays: 5 - od,
+				officeDays: od as DaysPerWeek,
+				totalDays: 5 as DaysPerWeek,
+				oofDays: (5 - od) as DaysPerWeek,
+				wfhDays: (5 - od) as DaysPerWeek,
 				isCompliant: Math.round(od) >= policyWithRounding.minOfficeDaysPerWeek,
 				status:
 					Math.round(od) >= policyWithRounding.minOfficeDaysPerWeek

@@ -7,6 +7,7 @@
 import { afterEach, beforeEach, describe, expect, it, test } from "vitest";
 import type { ComplianceEventData } from "../../lib/auto-compliance";
 import { parseLocalDate } from "../../lib/dateUtils";
+import type { WeekCount } from "../../lib/validation/constrained-types";
 import type { WindowWeekDetail } from "../../lib/validation/all-windows";
 import type { RTOPolicyConfig } from "../../lib/validation/rto-core";
 import {
@@ -21,8 +22,8 @@ const MOCK_POLICY: RTOPolicyConfig = {
 	minOfficeDaysPerWeek: 3,
 	totalWeekdaysPerWeek: 5,
 	thresholdPercentage: 60,
-	rollingPeriodWeeks: 12,
-	topWeeksToCheck: 8,
+	rollingPeriodWeeks: 12 as WeekCount,
+	topWeeksToCheck: 8 as WeekCount,
 	roundPercentage: true,
 };
 
@@ -611,8 +612,6 @@ describe("status-details module", () => {
 
 				controller.destroy();
 				controller.destroy(); // Second call should not throw
-
-				expect(true).toBe(true);
 			});
 		});
 

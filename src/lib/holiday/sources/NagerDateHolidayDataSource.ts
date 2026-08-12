@@ -10,6 +10,7 @@ import type {
 	VersionApi,
 } from "nager_date_api_reference";
 import { parseLocalDate } from "../../dateUtils";
+import type { CountryCode } from "../../validation/constrained-types";
 import { HolidayDataSourceStrategy } from "./HolidayDataSourceStrategy";
 import type {
 	DataSourceStatus,
@@ -412,7 +413,7 @@ export class NagerDateHolidayDataSource extends HolidayDataSourceStrategy {
 			date: localDate,
 			localName: h.localName,
 			name: h.name,
-			countryCode: h.countryCode,
+			countryCode: h.countryCode as CountryCode,
 			types: (h.types || []) as HolidayType[],
 			counties: h.counties || [],
 		};

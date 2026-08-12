@@ -15,7 +15,10 @@ import type {
 	MarkedDateRange,
 } from "datepainter";
 import { vi } from "vitest";
+import type { DaysPerWeek } from "../../../lib/validation/constrained-types";
 import {
+	createDaySelection,
+	type DaySelection,
 	DEFAULT_RTO_POLICY,
 	type WeekCompliance,
 } from "../../../lib/validation/rto-core";
@@ -121,13 +124,13 @@ export function createMockWeekInfo(
 		weekStart,
 		weekNumber: options.weekNumber || 1,
 		days: validDays,
-		oofCount,
-		holidayCount,
-		sickCount,
-		officeDays,
-		totalDays,
-		oofDays: oofCount,
-		wfhCount: oofCount,
+		oofCount: oofCount as DaysPerWeek,
+		holidayCount: holidayCount as DaysPerWeek,
+		sickCount: sickCount as DaysPerWeek,
+		officeDays: officeDays as DaysPerWeek,
+		totalDays: totalDays as DaysPerWeek,
+		oofDays: oofCount as DaysPerWeek,
+		wfhCount: oofCount as DaysPerWeek,
 		isCompliant: options.isCompliant ?? officeDays >= 3,
 		isUnderEvaluation: options.isUnderEvaluation ?? false,
 		status: options.status ?? "ignored",
@@ -153,7 +156,6 @@ export function createWeekWithPattern(
 	for (let i = 0; i < 5; i++) {
 		const currentDate = new Date(weekStart);
 		currentDate.setDate(weekStart.getDate() + i);
-
 		let selectionType: "out-of-office" | "office" | null = null;
 		if (wfhDays.includes(i)) {
 			selectionType = "out-of-office";
@@ -185,7 +187,6 @@ export function createWeeksWithWFHPattern(
 	for (let i = 0; i < weekCount; i++) {
 		const weekStart = new Date(startWeekStart);
 		weekStart.setDate(startWeekStart.getDate() + i * 7);
-
 		const wfhDays = Array.from({ length: wfhPattern[i] || 0 }, (_, j) => j);
 		weeks.push(createWeekWithPattern(weekStart, wfhDays, [], i + 1));
 	}
@@ -396,10 +397,12 @@ export function mockCalendarInstance(
 
 		const sorted = [...ds].sort();
 		const stateRanges: MarkedDateRange[] = [];
+
 		let i = 0;
 		while (i < sorted.length) {
 			const start = new Date(`${sorted[i]}T12:00:00`);
-			let end = start;
+			let end = new Date(`${sorted[i]}T12:00:00`);
+
 			while (
 				i + 1 < sorted.length &&
 				new Date(`${sorted[i + 1]}T12:00:00`).getTime() - end.getTime() ===
@@ -408,9 +411,11 @@ export function mockCalendarInstance(
 				i++;
 				end = new Date(`${sorted[i]}T12:00:00`);
 			}
+
 			stateRanges.push({ start, end, state: state as DateState });
 			i++;
 		}
+
 		rangesByState.set(state as DateState, stateRanges);
 	}
 
@@ -460,10 +465,10 @@ export function makeWeek(
 	return {
 		weekNumber,
 		weekStart,
-		officeDays,
-		totalDays,
-		oofDays: totalDays - officeDays,
-		wfhDays: totalDays - officeDays,
+		officeDays: officeDays as DaysPerWeek,
+		totalDays: totalDays as DaysPerWeek,
+		oofDays: (totalDays - officeDays) as DaysPerWeek,
+		wfhDays: (totalDays - officeDays) as DaysPerWeek,
 		isCompliant: officeDays >= DEFAULT_RTO_POLICY.minOfficeDaysPerWeek,
 		status:
 			officeDays >= DEFAULT_RTO_POLICY.minOfficeDaysPerWeek
@@ -524,4 +529,43 @@ export function makeSchedule(
 		w.weekNumber = i + 1;
 	});
 	return weeks;
+}
+
+/**
+ * Create a standard 8-week, 8 WFH-day pattern used repeatedly in validation tests.
+ *
+ * Week 1: Tue-Fri (2 WFH)
+ * Week 2: Tue only (1 WFH)
+ * Week 3: Wed-Fri (3 WFH)
+ * Weeks 4-8: Tue+Wed (2 WFH each)
+ * Total: 5 + 1 + 3 + 2*5 = 45 dates (8 weeks)
+ *
+ * @returns Array of DaySelection objects with the standard 8/12 policy pattern
+ */
+export function makeStandard8of12Fixture(): DaySelection[] {
+	const selections: DaySelection[] = [];
+
+	// Week 1: Tue-Fri (2 WFH)
+	selections.push(createDaySelection(2025, 0, 6, "out-of-office"));
+	selections.push(createDaySelection(2025, 0, 7, "out-of-office"));
+
+	// Week 2: Tue only (1 WFH)
+	selections.push(createDaySelection(2025, 0, 13, "out-of-office"));
+
+	// Week 3: Wed-Fri (3 WFH)
+	selections.push(createDaySelection(2025, 0, 20, "out-of-office"));
+	selections.push(createDaySelection(2025, 0, 21, "out-of-office"));
+	selections.push(createDaySelection(2025, 0, 22, "out-of-office"));
+
+	// Weeks 4-8: Tue+Wed (2 WFH each)
+	selections.push(createDaySelection(2025, 0, 27, "out-of-office"));
+	selections.push(createDaySelection(2025, 0, 28, "out-of-office"));
+	selections.push(createDaySelection(2025, 1, 3, "out-of-office"));
+	selections.push(createDaySelection(2025, 1, 4, "out-of-office"));
+	selections.push(createDaySelection(2025, 1, 10, "out-of-office"));
+	selections.push(createDaySelection(2025, 1, 11, "out-of-office"));
+	selections.push(createDaySelection(2025, 1, 17, "out-of-office"));
+	selections.push(createDaySelection(2025, 1, 18, "out-of-office"));
+
+	return selections;
 }

@@ -4,6 +4,8 @@
  * All holiday data source implementations must conform to these types.
  */
 
+import type { CountryCode } from "../lib/validation/constrained-types";
+
 /**
  * Holiday type classification
  */
@@ -26,7 +28,7 @@ export interface Holiday {
 	/** English name of the holiday */
 	name: string;
 	/** ISO 3166-1 alpha-2 country code */
-	countryCode: string;
+	countryCode: CountryCode;
 	/** List of holiday types this holiday is classified under */
 	types: HolidayType[];
 	/** Indicates if this holiday occurs on the same date every year */

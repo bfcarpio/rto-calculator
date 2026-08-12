@@ -9,6 +9,8 @@
 
 import type { CalendarInstance } from "../../packages/datepainter/src/types";
 import type { DayInfo, WeekInfo } from "../types/index";
+import type { DaysPerWeek } from "./validation/constrained-types";
+import type { WeekCompliance } from "./validation/rto-core";
 import { logger } from "../utils/logger";
 import {
 	assertSundayMidnight,
@@ -214,13 +216,13 @@ export async function readCalendarData(
 				weekStart: new Date(weekStart),
 				weekNumber: weeks.length + 1,
 				days,
-				oofCount,
-				holidayCount,
-				sickCount,
-				officeDays,
-				totalDays: totalEffectiveDays,
-				oofDays: oofCount,
-				wfhCount: oofCount,
+				oofCount: oofCount as DaysPerWeek,
+				holidayCount: holidayCount as DaysPerWeek,
+				sickCount: sickCount as DaysPerWeek,
+				officeDays: officeDays as DaysPerWeek,
+				totalDays: totalEffectiveDays as DaysPerWeek,
+				oofDays: oofCount as DaysPerWeek,
+				wfhCount: oofCount as DaysPerWeek,
 				isCompliant,
 				isUnderEvaluation: true,
 				status: isCompliant ? "compliant" : "invalid",
@@ -261,16 +263,7 @@ export async function readCalendarData(
  * @param weekInfo - The week information to convert
  * @returns WeekCompliance object for use in validation functions
  */
-export function weekInfoToWeekCompliance(weekInfo: WeekInfo): {
-	weekNumber: number;
-	weekStart: Date;
-	officeDays: number;
-	totalDays: number;
-	oofDays: number;
-	wfhDays: number;
-	isCompliant: boolean;
-	status: string;
-} {
+export function weekInfoToWeekCompliance(weekInfo: WeekInfo): WeekCompliance {
 	return {
 		weekNumber: weekInfo.weekNumber,
 		weekStart: weekInfo.weekStart,
@@ -289,15 +282,6 @@ export function weekInfoToWeekCompliance(weekInfo: WeekInfo): {
  * @param weeks - Array of week information
  * @returns Array of WeekCompliance objects
  */
-export function convertWeeksToCompliance(weeks: WeekInfo[]): {
-	weekNumber: number;
-	weekStart: Date;
-	officeDays: number;
-	totalDays: number;
-	oofDays: number;
-	wfhDays: number;
-	isCompliant: boolean;
-	status: string;
-}[] {
+export function convertWeeksToCompliance(weeks: WeekInfo[]): WeekCompliance[] {
 	return weeks.map(weekInfoToWeekCompliance);
 }

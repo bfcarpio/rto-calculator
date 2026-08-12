@@ -2,6 +2,7 @@
  * @vitest-environment jsdom
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { WeekCount } from "../../lib/validation/constrained-types";
 import { settingsStore } from "../../lib/stores/settingsStore";
 
 // Mock the complianceStore nanostore
@@ -29,8 +30,8 @@ describe("ComplianceLabel", () => {
 		settingsStore.set({
 			...settingsStore.get(),
 			minOfficeDays: 2,
-			rollingWindowWeeks: 12,
-			bestWeeksCount: 8,
+			rollingWindowWeeks: 12 as WeekCount,
+			bestWeeksCount: 8 as WeekCount,
 			roundPercentage: false,
 		});
 	});

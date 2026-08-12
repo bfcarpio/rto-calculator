@@ -8,15 +8,22 @@
 
 import { getFullWeekDates, getStartOfWeek, isWeekday } from "../dateUtils";
 import { DEFAULT_POLICY, RTO_CONFIG } from "../rto-config";
+import type {
+	CompliancePercent,
+	ComplianceStatus,
+	DaysPerWeek,
+	MonthIndex,
+	WeekCount,
+} from "./constrained-types";
 
 // ==================== Type Definitions ====================
 
 export interface RTOPolicyConfig {
-	minOfficeDaysPerWeek: number;
-	totalWeekdaysPerWeek: number;
+	minOfficeDaysPerWeek: DaysPerWeek;
+	totalWeekdaysPerWeek: 5;
 	thresholdPercentage: number;
-	rollingPeriodWeeks: number;
-	topWeeksToCheck: number;
+	rollingPeriodWeeks: WeekCount;
+	topWeeksToCheck: WeekCount;
 	roundPercentage?: boolean;
 	weekendBonus?: boolean;
 }
@@ -24,18 +31,18 @@ export interface RTOPolicyConfig {
 export interface WeekCompliance {
 	weekNumber: number;
 	weekStart: Date;
-	officeDays: number;
-	totalDays: number;
-	oofDays: number;
-	wfhDays: number;
+	officeDays: DaysPerWeek;
+	totalDays: DaysPerWeek;
+	oofDays: DaysPerWeek;
+	wfhDays: DaysPerWeek;
 	isCompliant: boolean;
-	status: string;
+	status: ComplianceStatus;
 }
 
 export interface SlidingWindowResult {
 	isValid: boolean;
 	message: string;
-	overallCompliance: number;
+	overallCompliance: CompliancePercent;
 	evaluatedWeekStarts: number[];
 	windowWeekStarts: number[];
 	invalidWeekStart: number | null;
@@ -114,7 +121,7 @@ export function snapToWeekStart(date: Date): Date {
 export interface DaySelection {
 	date: Date;
 	year: number;
-	month: number;
+	month: MonthIndex;
 	day: number;
 	selectionType: "out-of-office" | "none";
 }
@@ -128,7 +135,7 @@ export function createDaySelection(
 	return {
 		date: new Date(year, month, day),
 		year,
-		month,
+		month: month as MonthIndex,
 		day,
 		selectionType,
 	};
@@ -211,10 +218,10 @@ export function calculateWeekCompliance(
 	return {
 		weekNumber,
 		weekStart: new Date(weekStart),
-		officeDays,
-		totalDays,
-		oofDays,
-		wfhDays,
+		officeDays: officeDays as DaysPerWeek,
+		totalDays: totalDays as DaysPerWeek,
+		oofDays: oofDays as DaysPerWeek,
+		wfhDays: wfhDays as DaysPerWeek,
 		isCompliant,
 		status,
 	};
@@ -411,7 +418,7 @@ export function validateSlidingWindow(
 		return {
 			isValid,
 			message,
-			overallCompliance: averageOfficePercentage,
+			overallCompliance: averageOfficePercentage as CompliancePercent,
 			evaluatedWeekStarts,
 			windowWeekStarts,
 			invalidWeekStart: isValid
@@ -448,7 +455,7 @@ export function validateSlidingWindow(
 			return {
 				isValid: false,
 				message,
-				overallCompliance: averageOfficePercentage,
+				overallCompliance: averageOfficePercentage as CompliancePercent,
 				evaluatedWeekStarts,
 				windowWeekStarts,
 				invalidWeekStart,
@@ -479,7 +486,7 @@ export function validateSlidingWindow(
 	return {
 		isValid: true,
 		message,
-		overallCompliance: averageOfficePercentage,
+		overallCompliance: averageOfficePercentage as CompliancePercent,
 		evaluatedWeekStarts,
 		windowWeekStarts,
 		invalidWeekStart: null,

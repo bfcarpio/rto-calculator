@@ -8,6 +8,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CalendarInstance } from "../../../../packages/datepainter/src/types";
 import type { WeekInfo } from "../../../types/index";
+import type { DaysPerWeek } from "../constrained-types";
 import type { WindowSummary } from "../all-windows";
 import { DEFAULT_RTO_POLICY } from "../rto-core";
 
@@ -64,13 +65,13 @@ function makeWeekInfo(
 		weekStart,
 		weekNumber: 1,
 		days: [],
-		oofCount: 5 - officeDays,
-		holidayCount: 0,
-		sickCount: 0,
-		officeDays,
-		totalDays: 5,
-		oofDays: 5 - officeDays,
-		wfhCount: 5 - officeDays,
+		oofCount: (5 - officeDays) as DaysPerWeek,
+		holidayCount: 0 as DaysPerWeek,
+		sickCount: 0 as DaysPerWeek,
+		officeDays: officeDays as DaysPerWeek,
+		totalDays: 5 as DaysPerWeek,
+		oofDays: (5 - officeDays) as DaysPerWeek,
+		wfhCount: (5 - officeDays) as DaysPerWeek,
 		isCompliant: officeDays >= DEFAULT_RTO_POLICY.minOfficeDaysPerWeek,
 		isUnderEvaluation: false,
 		status:

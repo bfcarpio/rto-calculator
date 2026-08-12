@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { WeekCount } from "../../validation/constrained-types";
 import type { StateSnapshot } from "../HistoryManager";
 import { HistoryManager } from "../HistoryManager";
 
@@ -9,7 +10,7 @@ function makeSnapshot(overrides: Partial<StateSnapshot> = {}): StateSnapshot {
 		validationConfig: {
 			minOfficeDaysPerWeek: 3,
 			totalWeekdaysPerWeek: 5,
-			rollingPeriodWeeks: 12,
+			rollingPeriodWeeks: 12 as WeekCount,
 			thresholdPercentage: 0.75,
 			debug: false,
 		},

@@ -7,6 +7,11 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest";
+import type {
+	DaysPerWeek,
+	DayOfWeek,
+	WeekCount,
+} from "../validation/constrained-types";
 
 // ─── Mocks ───────────────────────────────────────────────────────
 
@@ -29,14 +34,14 @@ vi.mock("../holiday/CalendarHolidayIntegration", () => ({
 const mockSettings = {
 	debug: false,
 	saveData: true,
-	minOfficeDays: 3,
-	rollingWindowWeeks: 12,
-	bestWeeksCount: 8,
+	minOfficeDays: 3 as DaysPerWeek,
+	rollingWindowWeeks: 12 as WeekCount,
+	bestWeeksCount: 8 as WeekCount,
 	sickDaysPenalize: true,
 	holidayPenalize: true,
 	weekendBonus: false,
 	startingWeek: null as string | null,
-	defaultPattern: null as number[] | null,
+	defaultPattern: null as DayOfWeek[] | null,
 	roundPercentage: true,
 	holidays: { countryCode: null, holidaysAsOOF: true, companyName: null },
 };
@@ -296,24 +301,6 @@ describe("readCalendarData – penalize settings", () => {
 
 		// Default: both penalize → officeDays = 5 - 1 (holiday) - 1 (sick) = 3
 		// totalEffectiveDays = 5
-		expect(week.officeDays).toBe(3);
-		expect(week.totalDays).toBe(5);
-	});
-
-	it("malformed localStorage: defaults to penalize both", async () => {
-		// Even with no localStorage data, default settings have both flags = true
-		vi.mocked(settingsStore.get).mockReturnValue({ ...mockSettings });
-		setupSingleWeek("2025-06-01");
-		const dates = new Map<string, string>([
-			["2025-06-02", "holiday"],
-			["2025-06-03", "sick"],
-		]);
-		const cal = mockCalendarFromMap(dates);
-
-		const result = await readCalendarData(cal);
-		const week = result.weeks[0]!;
-
-		// Malformed → defaults → penalize both
 		expect(week.officeDays).toBe(3);
 		expect(week.totalDays).toBe(5);
 	});

@@ -10,6 +10,7 @@ import type {
 	Holiday,
 	HolidayDataSource,
 } from "../../types/holiday-data-source";
+import type { CountryCode } from "../validation/constrained-types";
 import { parseLocalDate } from "../dateUtils";
 import { HolidayManager } from "../holiday/HolidayManager";
 import { HolidayDataSourceFactory } from "../holiday/sources";
@@ -40,7 +41,7 @@ const mockHolidays: Record<string, Holiday[]> = {
 		{
 			date: new Date(2024, 0, 1),
 			name: "New Year's Day",
-			countryCode: "US",
+			countryCode: "US" as CountryCode,
 			localName: "New Year's Day",
 			types: ["Public"],
 			global: true,
@@ -48,7 +49,7 @@ const mockHolidays: Record<string, Holiday[]> = {
 		{
 			date: new Date(2024, 6, 4),
 			name: "Independence Day",
-			countryCode: "US",
+			countryCode: "US" as CountryCode,
 			localName: "Independence Day",
 			types: ["Public"],
 			global: true,
@@ -56,7 +57,7 @@ const mockHolidays: Record<string, Holiday[]> = {
 		{
 			date: new Date(2024, 11, 25),
 			name: "Christmas Day",
-			countryCode: "US",
+			countryCode: "US" as CountryCode,
 			localName: "Christmas Day",
 			types: ["Public"],
 			global: true,
@@ -66,7 +67,7 @@ const mockHolidays: Record<string, Holiday[]> = {
 		{
 			date: new Date(2025, 0, 1),
 			name: "New Year's Day",
-			countryCode: "US",
+			countryCode: "US" as CountryCode,
 			localName: "New Year's Day",
 			types: ["Public"],
 			global: true,
@@ -76,7 +77,7 @@ const mockHolidays: Record<string, Holiday[]> = {
 		{
 			date: new Date(2024, 6, 1),
 			name: "Canada Day",
-			countryCode: "CA",
+			countryCode: "CA" as CountryCode,
 			localName: "Canada Day",
 			types: ["Public"],
 			global: true,
@@ -163,10 +164,22 @@ describe("HolidayManager", () => {
 	});
 
 	describe("Cache Management", () => {
-		it("should clear cache", () => {
+		it("should clear cache and cause subsequent fetch to call data source", async () => {
+			// Setup mock to return holidays
+			vi.mocked(mockDataSource.getHolidaysByYear).mockResolvedValue(
+				mockHolidays["US-2024"] || [],
+			);
+
+			// First fetch populates cache
+			await manager.fetchHolidays({ countryCode: "US", years: [2024] });
+			expect(mockDataSource.getHolidaysByYear).toHaveBeenCalledTimes(1);
+
+			// Clear cache
 			manager.clearCache();
-			// No error should be thrown
-			expect(() => manager.clearCache()).not.toThrow();
+
+			// Second fetch should call data source again (cache miss)
+			await manager.fetchHolidays({ countryCode: "US", years: [2024] });
+			expect(mockDataSource.getHolidaysByYear).toHaveBeenCalledTimes(2);
 		});
 	});
 
