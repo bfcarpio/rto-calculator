@@ -15,8 +15,8 @@ import { DEFAULTS } from "../lib/settings-constants";
 import { settingsStore } from "../lib/stores/settingsStore";
 import type {
 	CountryCode,
-	DaysPerWeek,
 	DayOfWeek,
+	DaysPerWeek,
 	WeekCount,
 } from "../lib/validation/constrained-types";
 import { getStartOfWeek } from "../lib/validation/rto-core";
@@ -250,7 +250,10 @@ class SettingsModal {
 		const value = parseInt((e.target as HTMLInputElement).value, 10);
 		if (value >= 0 && value <= 5) {
 			logger.debug(`[Settings] Min office days changed to: ${value}`);
-			settingsStore.set({ ...settingsStore.get(), minOfficeDays: value as DaysPerWeek });
+			settingsStore.set({
+				...settingsStore.get(),
+				minOfficeDays: value as DaysPerWeek,
+			});
 			this.saveSettingsToLocalStorage();
 		}
 	}
@@ -603,7 +606,9 @@ class SettingsModal {
 				: DEFAULTS.bestWeeksCount) as WeekCount,
 			startingWeek: this.startingWeekSelect?.value || null,
 			defaultPattern:
-				this.selectedPattern.length > 0 ? ([...this.selectedPattern] as DayOfWeek[]) : null,
+				this.selectedPattern.length > 0
+					? ([...this.selectedPattern] as DayOfWeek[])
+					: null,
 			holidays: {
 				countryCode: (this.countrySelect?.value ?? null) as CountryCode | null,
 				holidaysAsOOF: readToggleState(this.holidayOofToggle),

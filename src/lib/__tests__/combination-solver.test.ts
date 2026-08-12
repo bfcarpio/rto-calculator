@@ -15,10 +15,7 @@ import {
 	getTwoGroupCombinations,
 	type SolverConfig,
 } from "../validation/combination-solver";
-import type {
-	DaysPerWeek,
-	WeekCount,
-} from "../validation/constrained-types";
+import type { DaysPerWeek, WeekCount } from "../validation/constrained-types";
 import {
 	DEFAULT_RTO_POLICY,
 	type RTOPolicyConfig,

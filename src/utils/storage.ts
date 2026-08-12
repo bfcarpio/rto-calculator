@@ -3,8 +3,8 @@
  * Handles data persistence for calendar state and user preferences
  */
 
-import type { CalendarState, UserPreferences } from "../types";
 import type { Timezone } from "../lib/validation/constrained-types";
+import type { CalendarState, UserPreferences } from "../types";
 import { logger } from "./logger";
 
 const STORAGE_KEYS = {

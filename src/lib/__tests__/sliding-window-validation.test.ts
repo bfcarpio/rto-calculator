@@ -20,10 +20,7 @@ import {
 	makeWeek,
 	makeWeeks,
 } from "../../utils/astro/__tests__/testHelpers";
-import type {
-	DaysPerWeek,
-	WeekCount,
-} from "../validation/constrained-types";
+import type { DaysPerWeek, WeekCount } from "../validation/constrained-types";
 import {
 	DEFAULT_RTO_POLICY,
 	validateSlidingWindow,

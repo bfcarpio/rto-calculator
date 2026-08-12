@@ -2,8 +2,8 @@
  * @vitest-environment jsdom
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { WeekCount } from "../../lib/validation/constrained-types";
 import { settingsStore } from "../../lib/stores/settingsStore";
+import type { WeekCount } from "../../lib/validation/constrained-types";
 
 // Mock the complianceStore nanostore
 vi.mock("../../lib/stores/complianceStore", () => ({

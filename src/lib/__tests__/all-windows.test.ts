@@ -15,9 +15,9 @@ import {
 	makeSchedule,
 	makeWeeks,
 } from "../../utils/astro/__tests__/testHelpers";
-import type { DaysPerWeek, WeekCount } from "../validation/constrained-types";
 import { FRIDAY_OFFSET } from "../rto-config";
 import { evaluateAllWindows } from "../validation/all-windows";
+import type { DaysPerWeek, WeekCount } from "../validation/constrained-types";
 
 import {
 	DEFAULT_RTO_POLICY,

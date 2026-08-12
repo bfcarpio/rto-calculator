@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { WeekCount } from "../../validation/constrained-types";
 import { DEFAULTS, SETTINGS_KEY } from "../../settings-constants";
+import type { WeekCount } from "../../validation/constrained-types";
 // Note: persistentAtom uses localStorage which may need mocking in test env
 import { onSettingsChange, settingsStore } from "../settingsStore";
 

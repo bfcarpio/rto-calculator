@@ -10,10 +10,10 @@ import type {
 	Holiday,
 	HolidayDataSource,
 } from "../../types/holiday-data-source";
-import type { CountryCode } from "../validation/constrained-types";
 import { parseLocalDate } from "../dateUtils";
 import { HolidayManager } from "../holiday/HolidayManager";
 import { HolidayDataSourceFactory } from "../holiday/sources";
+import type { CountryCode } from "../validation/constrained-types";
 
 // Mock the factory module — only getDataSource is used by HolidayManager.initialize()
 vi.mock("../holiday/sources", () => ({

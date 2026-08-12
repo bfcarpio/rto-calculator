@@ -7,8 +7,8 @@
 import { afterEach, beforeEach, describe, expect, it, test } from "vitest";
 import type { ComplianceEventData } from "../../lib/auto-compliance";
 import { parseLocalDate } from "../../lib/dateUtils";
-import type { WeekCount } from "../../lib/validation/constrained-types";
 import type { WindowWeekDetail } from "../../lib/validation/all-windows";
+import type { WeekCount } from "../../lib/validation/constrained-types";
 import type { RTOPolicyConfig } from "../../lib/validation/rto-core";
 import {
 	getStatusColor,

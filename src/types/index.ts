@@ -1,6 +1,13 @@
 // Import holiday data source types and classes
 
 import type {
+	CompliancePercent,
+	DayOfWeek,
+	DaysPerWeek,
+	Timezone,
+	WeekCount,
+} from "../lib/validation/constrained-types";
+import type {
 	Holiday as DataSourceHoliday,
 	DataSourceStatistics,
 	DataSourceStatus,
@@ -19,14 +26,6 @@ import {
 	HolidayDataSourceError,
 	isHolidayDataSource,
 } from "./holiday-data-source";
-
-import type {
-	CompliancePercent,
-	DaysPerWeek,
-	DayOfWeek,
-	Timezone,
-	WeekCount,
-} from "../lib/validation/constrained-types";
 
 // Re-export types
 export type {

@@ -8,8 +8,8 @@
 
 import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest";
 import type {
-	DaysPerWeek,
 	DayOfWeek,
+	DaysPerWeek,
 	WeekCount,
 } from "../validation/constrained-types";
 

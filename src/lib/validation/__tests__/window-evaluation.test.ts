@@ -8,8 +8,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CalendarInstance } from "../../../../packages/datepainter/src/types";
 import type { WeekInfo } from "../../../types/index";
-import type { DaysPerWeek } from "../constrained-types";
 import type { WindowSummary } from "../all-windows";
+import type { DaysPerWeek } from "../constrained-types";
 import { DEFAULT_RTO_POLICY } from "../rto-core";
 
 // ─── Mocks ───────────────────────────────────────────────────────

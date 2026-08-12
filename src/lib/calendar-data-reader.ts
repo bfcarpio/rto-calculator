@@ -9,8 +9,6 @@
 
 import type { CalendarInstance } from "../../packages/datepainter/src/types";
 import type { DayInfo, WeekInfo } from "../types/index";
-import type { DaysPerWeek } from "./validation/constrained-types";
-import type { WeekCompliance } from "./validation/rto-core";
 import { logger } from "../utils/logger";
 import {
 	assertSundayMidnight,
@@ -20,6 +18,8 @@ import {
 } from "./dateUtils";
 import { getHolidayDatesForValidation } from "./holiday/CalendarHolidayIntegration";
 import { RTO_CONFIG } from "./rto-config";
+import type { DaysPerWeek } from "./validation/constrained-types";
+import type { WeekCompliance } from "./validation/rto-core";
 
 /** Number of weekdays in a standard work week */
 const WEEKDAY_COUNT = 5;

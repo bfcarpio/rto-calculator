@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mockCalendarInstance } from "../../../utils/astro/__tests__/testHelpers";
-import type { WeekCount } from "../../validation/constrained-types";
 import { settingsStore } from "../../stores/settingsStore";
+import type { WeekCount } from "../../validation/constrained-types";
 import { validateExportData } from "../schema";
 
 // Mock settingsStore so tests don't depend on actual localStorage

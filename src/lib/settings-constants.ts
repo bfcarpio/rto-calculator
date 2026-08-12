@@ -9,8 +9,8 @@
 import { DEFAULT_POLICY, RTO_CONFIG } from "./rto-config";
 import type {
 	CountryCode,
-	DaysPerWeek,
 	DayOfWeek,
+	DaysPerWeek,
 	WeekCount,
 } from "./validation/constrained-types";
 

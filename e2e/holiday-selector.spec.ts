@@ -1,10 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { navigateToApp } from "./helpers/common";
 import { clickDate, expectDateHasState } from "./helpers/datepainter";
-import {
-	expectModeCount,
-	getModeCounts,
-} from "./helpers/statusLegend";
+import { expectModeCount, getModeCounts } from "./helpers/statusLegend";
 
 test.describe("Holiday Country Selector", () => {
 	test.beforeEach(async ({ page }) => {
@@ -59,7 +56,7 @@ test.describe("Holiday Country Selector", () => {
 
 		// Navigate through next 12 months to find at least one holiday
 		for (let i = 1; i <= 12; i++) {
-			await page.locator('.datepainter__nav-btn--next').click();
+			await page.locator(".datepainter__nav-btn--next").click();
 			await page.waitForTimeout(300); // Wait for month transition
 
 			const holidayCells = page.locator(".datepainter-day--holiday");
@@ -215,25 +212,35 @@ test.describe("Holiday Country Selector", () => {
 	test("manual holidays are preserved when selecting country", async ({
 		page,
 	}) => {
-		// Open drawer and select a country
 		const drawer = page.locator("#holiday-drawer");
 		await drawer.locator("summary").click();
 
 		const select = page.locator("#country-select");
 		const status = page.locator("#holiday-status");
-		await select.selectOption("US");
-		await expect(status).toContainText(/(Added \d+ holiday|already marked)/, {
-			timeout: 15000,
-		});
 
-		// Manually paint a date as holiday
-		await page.getByRole("button", { name: /holiday/i }).first().click();
+		// Paint a manual holiday BEFORE selecting any country
+		// This avoids count ambiguity since no auto-added holidays exist yet
+		await page
+			.getByRole("button", { name: /holiday/i })
+			.first()
+			.click();
 		await clickDate(page, 0);
 		await expectDateHasState(page, 0, "holiday");
 		await expectModeCount(page, "holiday", 1);
 
-		// Clear country selection
+		// Select a country — auto-added holidays are added on top of the manual one
+		await select.selectOption("US");
+		await expect(status).toContainText(/(Added \d+ holiday|already marked)/, {
+			timeout: 15000,
+		});
+		const countsWithCountry = await getModeCounts(page);
+		expect(countsWithCountry.holiday).toBeGreaterThan(1);
+
+		// Clear country selection — auto-added holidays should be removed
 		await select.selectOption("");
+		// Wait for async clearing to complete: handleCountryChange is fire-and-forget,
+		// fetchAndApplyHolidays('', '') sets status to '' when done
+		await expect(status).toHaveText("", { timeout: 15000 });
 
 		// Manually painted holiday should still exist (only auto-added ones cleared)
 		await expectDateHasState(page, 0, "holiday");
