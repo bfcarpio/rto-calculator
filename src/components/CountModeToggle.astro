@@ -1,0 +1,119 @@
+---
+// CountModeToggle.astro
+// Standalone toggle rendered above the calendar. The click wiring lives in
+// src/scripts/settings-modal.ts via getElementById("count-mode-toggle").
+---
+
+<section class="count-mode-toggle" aria-labelledby="count-mode-heading">
+	<div class="setting-info">
+		<h3 id="count-mode-heading" class="setting-label">Count in-office days</h3>
+		<span class="setting-description">
+			When enabled, mark the days you were in office instead of the days you
+			worked from home. Compliance counts your office marks directly.
+		</span>
+	</div>
+	<button
+		id="count-mode-toggle"
+		class="toggle-button"
+		role="switch"
+		aria-checked="false"
+		aria-labelledby="count-mode-heading"
+	>
+		<span class="toggle-track"><span class="toggle-thumb"></span></span>
+	</button>
+</section>
+
+<style>
+	.count-mode-toggle {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.75rem 1rem;
+		margin-bottom: 1rem;
+		background: var(--card-background, #f8fafc);
+		border: 1px solid var(--border-color, #e2e8f0);
+		border-radius: 8px;
+	}
+
+	.setting-info {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.setting-label {
+		font-size: 1rem;
+		font-weight: 600;
+		margin: 0;
+		color: var(--text-color, #1e293b);
+	}
+
+	.setting-description {
+		font-size: 0.85rem;
+		color: var(--text-secondary, #64748b);
+		line-height: 1.35;
+	}
+
+	.toggle-button {
+		position: relative;
+		width: 48px;
+		height: 26px;
+		padding: 0;
+		border: none;
+		border-radius: 13px;
+		background: #cbd5e1;
+		cursor: pointer;
+		transition: background-color 0.2s ease;
+		flex-shrink: 0;
+	}
+
+	.toggle-button[aria-checked="true"] {
+		background: #3b82f6;
+	}
+
+	.toggle-track {
+		display: block;
+		width: 100%;
+		height: 100%;
+		position: relative;
+	}
+
+	.toggle-thumb {
+		display: block;
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		background: white;
+		transition: transform 0.2s ease;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	}
+
+	.toggle-button[aria-checked="true"] .toggle-thumb {
+		transform: translateX(22px);
+	}
+
+	:global(body.dark-mode) .count-mode-toggle {
+		background: var(--card-background-dark, #1e293b);
+		border-color: var(--border-color-dark, #334155);
+	}
+
+	:global(body.dark-mode) .setting-label {
+		color: var(--text-color-dark, #f1f5f9);
+	}
+
+	:global(body.dark-mode) .setting-description {
+		color: var(--text-secondary-dark, #94a3b8);
+	}
+
+	:global(body.dark-mode) .toggle-button {
+		background: #475569;
+	}
+
+	:global(body.dark-mode) .toggle-button[aria-checked="true"] {
+		background: #3b82f6;
+	}
+</style>

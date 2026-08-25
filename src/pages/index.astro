@@ -1,5 +1,6 @@
 ---
 import ActionButtons from "../components/ActionButtons.astro";
+import CountModeToggle from "../components/CountModeToggle.astro";
 import Datepainter from "../components/Datepainter.astro";
 import HolidayCountrySelector from "../components/HolidayCountrySelector.astro";
 import MobileMenu from "../components/MobileMenu.astro";
@@ -105,6 +106,7 @@ const description =
 			<div class="column is-three-fifths-desktop">
 				<section class="section py-4" id="calendar-container">
 					<div class="box">
+						<CountModeToggle />
 						<Datepainter />
 						<div class="mt-4">
 							<StatusLegend />

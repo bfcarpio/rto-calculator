@@ -7,6 +7,11 @@
     <span class="label">WFH</span>
     <span class="count" id="count-oof">0</span>
   </button>
+  <button class="legend-item" data-mode="office" data-testid="mode-office" data-shortcut="1" hidden>
+    <span class="icon is-office">🏢</span>
+    <span class="label">Office</span>
+    <span class="count" id="count-office">0</span>
+  </button>
   <button class="legend-item" data-mode="holiday" data-testid="mode-holiday" data-shortcut="2">
     <span class="icon is-holiday">☀️</span>
     <span class="label">Holiday</span>
@@ -80,6 +85,10 @@
     color: var(--color-violation);
   }
 
+  .icon.is-office {
+    color: var(--color-compliant);
+  }
+
   .icon.is-holiday {
     color: var(--color-holiday);
   }
@@ -112,6 +121,7 @@
 <script>
   import type { DateState } from 'datepainter';
   import type { CalendarInstance } from 'datepainter';
+  import { settingsStore } from '../lib/stores/settingsStore';
   import { logger } from '../utils/logger';
 
   /**
@@ -122,27 +132,31 @@
 
     const allDates = calendarManager.getAllDates();
     let oofCount = 0;
+    let officeCount = 0;
     let holidayCount = 0;
     let sickCount = 0;
 
     allDates.forEach((state) => {
       if (state === 'oof') oofCount++;
+      else if (state === 'office') officeCount++;
       else if (state === 'holiday') holidayCount++;
       else if (state === 'sick') sickCount++;
     });
 
     const oofEl = document.getElementById('count-oof');
+    const officeEl = document.getElementById('count-office');
     const holidayEl = document.getElementById('count-holiday');
     const sickEl = document.getElementById('count-sick');
 
     if (oofEl) oofEl.textContent = String(oofCount);
+    if (officeEl) officeEl.textContent = String(officeCount);
     if (holidayEl) holidayEl.textContent = String(holidayCount);
     if (sickEl) sickEl.textContent = String(sickCount);
   }
 
   /**
    * Set the marking mode for date painting
-   * @param mode - The mode to set ('oof', 'holiday', or 'sick')
+   * @param mode - The mode to set ('oof', 'office', 'holiday', or 'sick')
    */
   function setMarkingMode(mode: DateState): void {
     if (!calendarManager) {
@@ -164,6 +178,29 @@
 
     // Use setPaintingState to avoid full re-render
     calendarManager.setPaintingState(mode);
+  }
+
+  /**
+   * Show/hide legend buttons based on countMode.
+   * - "wfh":    show WFH, Holiday, Sick (hide Office)
+   * - "office": show only Office (hide WFH, Holiday, Sick)
+   */
+  function applyCountModeVisibility(mode: 'wfh' | 'office'): void {
+    const oofBtn = document.querySelector<HTMLButtonElement>('.legend-item[data-mode="oof"]');
+    const officeBtn = document.querySelector<HTMLButtonElement>('.legend-item[data-mode="office"]');
+    const holidayBtn = document.querySelector<HTMLButtonElement>('.legend-item[data-mode="holiday"]');
+    const sickBtn = document.querySelector<HTMLButtonElement>('.legend-item[data-mode="sick"]');
+    if (mode === 'office') {
+      oofBtn?.setAttribute('hidden', '');
+      holidayBtn?.setAttribute('hidden', '');
+      sickBtn?.setAttribute('hidden', '');
+      officeBtn?.removeAttribute('hidden');
+    } else {
+      officeBtn?.setAttribute('hidden', '');
+      oofBtn?.removeAttribute('hidden');
+      holidayBtn?.removeAttribute('hidden');
+      sickBtn?.removeAttribute('hidden');
+    }
   }
 
   /**
@@ -192,10 +229,18 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.target instanceof HTMLElement && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
-      if (e.key === '1') setMarkingMode('oof');
+      const currentMode = settingsStore.get().countMode ?? 'wfh';
+      if (e.key === '1') setMarkingMode(currentMode === 'office' ? 'office' : 'oof');
       if (e.key === '2') setMarkingMode('holiday');
       if (e.key === '3') setMarkingMode('sick');
     });
+
+    window.addEventListener('rto-count-mode-changed', ((e: Event) => {
+      const detail = (e as CustomEvent<{ countMode: 'wfh' | 'office' }>).detail;
+      const mode = detail?.countMode ?? 'wfh';
+      applyCountModeVisibility(mode);
+      setMarkingMode(mode === 'office' ? 'office' : 'oof');
+    }) as EventListener);
   }
 
   const initCalendarManager = (): void => {
@@ -213,8 +258,10 @@
     // Initial count update
     updateCounts();
 
-    // Set initial mode now that calendarManager is ready
-    setMarkingMode('oof');
+    // Apply initial visibility + painting mode from settings
+    const initialMode = settingsStore.get().countMode ?? 'wfh';
+    applyCountModeVisibility(initialMode);
+    setMarkingMode(initialMode === 'office' ? 'office' : 'oof');
   };
 
   initCalendarManager();

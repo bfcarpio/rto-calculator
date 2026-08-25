@@ -29,6 +29,7 @@ export const exportDataSchema = z.object({
 	exportDate: z.string(),
 	categories: z.strictObject({
 		oof: categorySchema,
+		office: categorySchema.optional(),
 		holiday: categorySchema,
 		sick: categorySchema,
 	}),
@@ -39,6 +40,8 @@ export const exportDataSchema = z.object({
 			bestWeeksCount: z.number().optional(),
 			sickDaysPenalize: z.boolean().optional(),
 			holidayPenalize: z.boolean().optional(),
+			weekendBonus: z.boolean().optional(),
+			countMode: z.enum(["wfh", "office"]).optional(),
 			startingWeek: z.string().nullable().optional(),
 			defaultPattern: z.array(z.number()).nullable().optional(),
 			holidays: z

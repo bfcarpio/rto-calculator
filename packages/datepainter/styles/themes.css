@@ -43,6 +43,11 @@
 	--datepainter-sick-text: #ffffff;
 	--datepainter-sick-border: #5544AA;
 
+	/* In-Office colors */
+	--datepainter-office: #117733; /* Tol Muted green */
+	--datepainter-office-text: #ffffff;
+	--datepainter-office-border: #0e5f28;
+
 	/* Text colors */
 	--datepainter-text: #1e293b; /* Slate-800 */
 	--datepainter-text-muted: #64748b; /* Slate-500 */
@@ -371,6 +376,9 @@ body.datepainter-dark-mode.datepainter-high-contrast {
 	--datepainter-sick: #4477AA;
 	--datepainter-sick-text: #FFFFFF;
 	--datepainter-sick-border: #336699;
+	--datepainter-office: #228833;
+	--datepainter-office-text: #FFFFFF;
+	--datepainter-office-border: #117722;
 }
 
 /* --- Tol Bright Dark --- */
@@ -385,6 +393,9 @@ body.datepainter-dark-mode.datepainter-high-contrast {
 	--datepainter-sick: #6699CC;
 	--datepainter-sick-text: #FFFFFF;
 	--datepainter-sick-border: #5588BB;
+	--datepainter-office: #44BB55;
+	--datepainter-office-text: #0a2a10;
+	--datepainter-office-border: #33AA44;
 }
 
 /* --- Tol Vibrant Light --- */
@@ -399,6 +410,9 @@ body.datepainter-dark-mode.datepainter-high-contrast {
 	--datepainter-sick: #0077BB;
 	--datepainter-sick-text: #FFFFFF;
 	--datepainter-sick-border: #0066AA;
+	--datepainter-office: #009988;
+	--datepainter-office-text: #FFFFFF;
+	--datepainter-office-border: #007766;
 }
 
 /* --- Tol Vibrant Dark --- */
@@ -413,6 +427,9 @@ body.datepainter-dark-mode.datepainter-high-contrast {
 	--datepainter-sick: #3399DD;
 	--datepainter-sick-text: #FFFFFF;
 	--datepainter-sick-border: #2288CC;
+	--datepainter-office: #22BBAA;
+	--datepainter-office-text: #FFFFFF;
+	--datepainter-office-border: #119988;
 }
 
 /* --- Tol Muted Light (Default) --- */
@@ -427,6 +444,9 @@ body.datepainter-dark-mode.datepainter-high-contrast {
 	--datepainter-sick: #332288;
 	--datepainter-sick-text: #FFFFFF;
 	--datepainter-sick-border: #443399;
+	--datepainter-office: #117733;
+	--datepainter-office-text: #FFFFFF;
+	--datepainter-office-border: #0e5f28;
 }
 
 /* --- Tol Muted Dark --- */
@@ -441,6 +461,9 @@ body.datepainter-dark-mode.datepainter-high-contrast {
 	--datepainter-sick: #8877CC;
 	--datepainter-sick-text: #FFFFFF;
 	--datepainter-sick-border: #7766BB;
+	--datepainter-office: #33AA55;
+	--datepainter-office-text: #FFFFFF;
+	--datepainter-office-border: #229944;
 }
 
 /* Fallback: Default to tol-muted-light if no palette specified */

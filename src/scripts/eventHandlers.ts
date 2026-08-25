@@ -18,6 +18,7 @@ import type {
 	DateState,
 	DateString,
 } from "../../packages/datepainter/src/types";
+import { settingsStore } from "../lib/stores/settingsStore";
 import { announceToScreenReader } from "../utils/accessibility";
 import { logger } from "../utils/logger";
 import {
@@ -272,9 +273,11 @@ class CalendarEventManager {
 
 		const currentState = this.manager.getState(date);
 
-		// Determine selection intent based on current state
-		// If already has a state (OOF), we want to clear; otherwise, select as OOF
-		const intendedSelection: SelectionIntent = currentState ? null : "oof";
+		// Determine selection intent based on current state and count mode
+		// If already has a state, we want to clear; otherwise, select as the mode-appropriate state
+		const countMode = settingsStore.get().countMode ?? "wfh";
+		const defaultMark: DateState = countMode === "office" ? "office" : "oof";
+		const intendedSelection: SelectionIntent = currentState ? null : defaultMark;
 
 		// Update internal drag state
 		this.internalDragState = {

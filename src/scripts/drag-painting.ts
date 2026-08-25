@@ -206,7 +206,7 @@ export function updateCellDOM(date: DateString, state: DateState | null): void {
 		// Clear selection
 		cell.dataset.selected = "false";
 		cell.dataset.selectionType = "";
-		cell.classList.remove("selected", "out-of-office");
+		cell.classList.remove("selected", "out-of-office", "in-office");
 		cell.ariaSelected = "false";
 
 		// Update aria-label for accessibility
@@ -214,7 +214,12 @@ export function updateCellDOM(date: DateString, state: DateState | null): void {
 		cell.setAttribute("aria-label", newLabel);
 	} else {
 		// Apply selection state
-		const selectionClass = state === "oof" ? "out-of-office" : state;
+		const selectionClass =
+			state === "oof"
+				? "out-of-office"
+				: state === "office"
+					? "in-office"
+					: state;
 		cell.dataset.selected = "true";
 		cell.dataset.selectionType = state;
 		cell.classList.add("selected", selectionClass);
@@ -224,11 +229,13 @@ export function updateCellDOM(date: DateString, state: DateState | null): void {
 		const label =
 			state === "oof"
 				? "Out of office"
-				: state === "holiday"
-					? "Holiday"
-					: state === "sick"
-						? "Sick"
-						: state;
+				: state === "office"
+					? "In office"
+					: state === "holiday"
+						? "Holiday"
+						: state === "sick"
+							? "Sick"
+							: state;
 		const newLabel = currentLabel.replace(/\. .*$/, `.${label}`);
 		cell.setAttribute("aria-label", newLabel);
 	}

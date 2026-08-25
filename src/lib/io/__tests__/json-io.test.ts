@@ -81,6 +81,7 @@ describe("exportJSON", () => {
 			sickDaysPenalize: true,
 			holidayPenalize: true,
 			weekendBonus: false,
+			countMode: "wfh",
 			startingWeek: null,
 			defaultPattern: null,
 			roundPercentage: true,

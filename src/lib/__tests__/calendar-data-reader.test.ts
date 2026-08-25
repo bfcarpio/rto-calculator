@@ -40,6 +40,7 @@ const mockSettings = {
 	sickDaysPenalize: true,
 	holidayPenalize: true,
 	weekendBonus: false,
+	countMode: "wfh" as "wfh" | "office",
 	startingWeek: null as string | null,
 	defaultPattern: null as DayOfWeek[] | null,
 	roundPercentage: true,
@@ -76,6 +77,7 @@ function setSettings(opts: {
 	sickDaysPenalize?: boolean;
 	holidayPenalize?: boolean;
 	weekendBonus?: boolean;
+	countMode?: "wfh" | "office";
 }): void {
 	vi.mocked(settingsStore.get).mockReturnValue({
 		...mockSettings,
@@ -465,11 +467,11 @@ describe("readCalendarData – weekend bonus", () => {
 
 		// 5 weekdays - 3 OOF = 2, + 1 weekend bonus = 3
 		expect(week.officeDays).toBe(3);
-		// Denominator unchanged
+		// Denominator stays at 5; weekend bonus only adds to numerator
 		expect(week.totalDays).toBe(5);
 	});
 
-	it("weekendBonus=true: totalDays never changes from weekend work", async () => {
+	it("weekendBonus=true: both Sat and Sun work count toward officeDays", async () => {
 		setSettings({ weekendBonus: true });
 		setupSingleWeek("2025-06-01");
 		// Both Sun (Jun 1) and Sat (Jun 7) marked as work
@@ -484,7 +486,7 @@ describe("readCalendarData – weekend bonus", () => {
 
 		// officeDays = 5 + 2 weekend bonus = 7
 		expect(week.officeDays).toBe(7);
-		// Denominator stays 5
+		// Denominator stays at 5
 		expect(week.totalDays).toBe(5);
 	});
 
@@ -511,11 +513,11 @@ describe("readCalendarData – weekend bonus", () => {
 		expect(week.isCompliant).toBe(true); // 3 >= 3
 	});
 
-	it("weekendBonus=true: weekend OOF does NOT count as bonus", async () => {
+	it("weekendBonus=true (WFH mode): any weekend mark counts as bonus", async () => {
 		setSettings({ weekendBonus: true });
 		setupSingleWeek("2025-06-01");
-		// Saturday marked as OOF (out-of-office) — should not count
-		// Sunday marked as work — should count
+		// WFH mode: WFH is meaningless on a weekend, so any weekend mark
+		// (including "oof") reads as "worked".
 		const dates = new Map<string, string>([
 			["2025-06-07", "oof"],
 			["2025-06-01", "work"],
@@ -525,8 +527,26 @@ describe("readCalendarData – weekend bonus", () => {
 		const result = await readCalendarData(cal);
 		const week = result.weeks[0]!;
 
-		// Only Sunday work counts: 5 + 1 = 6
-		expect(week.officeDays).toBe(6);
+		// Both Sat oof and Sun work count: 5 + 2 = 7
+		expect(week.officeDays).toBe(7);
+		expect(week.totalDays).toBe(5);
+	});
+
+	it("weekendBonus=true (office mode): weekend OOF does NOT count as bonus", async () => {
+		setSettings({ weekendBonus: true, countMode: "office" });
+		setupSingleWeek("2025-06-01");
+		// Office mode: only explicit "office" marks count as weekend bonus.
+		const dates = new Map<string, string>([
+			["2025-06-07", "oof"],
+			["2025-06-01", "office"],
+		]);
+		const cal = mockCalendarFromMap(dates);
+
+		const result = await readCalendarData(cal);
+		const week = result.weeks[0]!;
+
+		// Office mode: officeDays = officeCount (0 weekdays marked) + 1 weekend office = 1
+		expect(week.officeDays).toBe(1);
 		expect(week.totalDays).toBe(5);
 	});
 
@@ -582,7 +602,7 @@ describe("readCalendarData – weekend bonus", () => {
 		expect(week.totalDays).toBe(5);
 	});
 
-	it("weekendBonus example from spec: 3 weekdays + Saturday = 4/5", async () => {
+	it("weekendBonus example from spec: 3 weekdays + Saturday = 4 officeDays", async () => {
 		setSettings({ weekendBonus: true });
 		setupSingleWeek("2025-06-01");
 		// Mon-Wed office (no marks), Thu-Fri OOF, Saturday work
@@ -597,7 +617,6 @@ describe("readCalendarData – weekend bonus", () => {
 		const week = result.weeks[0]!;
 
 		// 5 - 2 (oof) = 3, + 1 weekend = 4
-		// 4/5 = 80%
 		expect(week.officeDays).toBe(4);
 		expect(week.totalDays).toBe(5);
 		expect(week.isCompliant).toBe(true);

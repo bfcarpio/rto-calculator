@@ -11,6 +11,7 @@
 import type { WeekInfo } from "../types/index";
 import { convertWeeksToCompliance } from "./calendar-data-reader";
 import { FRIDAY_OFFSET } from "./rto-config";
+import { settingsStore } from "./stores/settingsStore";
 import { buildWindowRangeLabel } from "./ui/windowRange";
 import type { WindowSummary } from "./validation/all-windows";
 import type { RTOPolicyConfig } from "./validation/rto-core";
@@ -220,7 +221,11 @@ export function computeComplianceData(
 			"No windows available after evaluateAllWindows — empty result",
 		);
 	}
-	const selectedSummary: WindowSummary = firstFailing ?? firstSummary;
+	// In office-count mode, always show W1 — user is tracking days marked,
+	// not weeks failing an implicit WFH threshold.
+	const countMode = settingsStore.get().countMode ?? "wfh";
+	const selectedSummary: WindowSummary =
+		countMode === "office" ? firstSummary : (firstFailing ?? firstSummary);
 
 	// Get the selected window's week starts for matching with original WeekInfo data
 	const selectedWeekStarts = new Set(
@@ -262,14 +267,20 @@ export function computeComplianceData(
 	let totalWfhDays = 0;
 	let totalHolidayDays = 0;
 	let totalSickDays = 0;
+	let totalWeekendOfficeDays = 0;
 	for (const w of windowWeekInfos) {
 		totalWfhDays += w.oofCount;
 		totalHolidayDays += w.holidayCount;
 		totalSickDays += w.sickCount;
+		totalWeekendOfficeDays += w.weekendOfficeCount;
 	}
 	const totalWeekdays = windowWeekInfos.length * 5;
 	const totalWorkingDays =
-		totalWeekdays - totalWfhDays - totalHolidayDays - totalSickDays;
+		totalWeekdays -
+		totalWfhDays -
+		totalHolidayDays -
+		totalSickDays +
+		totalWeekendOfficeDays;
 
 	// Current week
 	const now = new Date();

@@ -38,6 +38,7 @@ function buildExportData(calendar: CalendarInstance): ExportData {
 
 	const categories: ExportData["categories"] = {
 		oof: buildCategory("oof", calendar),
+		office: buildCategory("office", calendar),
 		holiday: buildCategory("holiday", calendar),
 		sick: buildCategory("sick", calendar),
 	};
@@ -110,6 +111,7 @@ export function importJSON(
 	// Apply dates (merge dates + expanded ranges, deduplicate)
 	calendar.clearAll();
 	for (const [state, category] of Object.entries(exportData.categories)) {
+		if (!category) continue;
 		const dateSet = new Set(category.dates);
 		if (category.ranges) {
 			for (const range of category.ranges) {

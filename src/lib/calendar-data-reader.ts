@@ -100,6 +100,7 @@ export async function readCalendarData(
 	const sickDaysPenalize = appSettings.sickDaysPenalize;
 	const holidayPenalize = appSettings.holidayPenalize;
 	const weekendBonus = appSettings.weekendBonus;
+	const countMode = appSettings.countMode ?? "wfh";
 
 	// Iterate through ALL Sunday-aligned weeks in the calendar range
 	const weeks: WeekInfo[] = [];
@@ -118,6 +119,7 @@ export async function readCalendarData(
 	while (weekStart <= range.endDate) {
 		const days: DayInfo[] = [];
 		let oofCount = 0;
+		let officeCount = 0;
 		let holidayCount = 0;
 		let sickCount = 0;
 		let weekendOfficeCount = 0;
@@ -141,8 +143,12 @@ export async function readCalendarData(
 					const dateKey = `${year}-${month}-${day}`;
 
 					const state = dateStateLookup.get(dateKey) ?? null;
-					// Weekend day marked as office (not OOF, not null, not out-of-office)
-					if (state !== null && state !== "oof" && state !== "out-of-office") {
+					// Office mode: only explicit "office" marks count as weekend bonus.
+					// WFH mode: any mark counts — WFH is meaningless on a weekend,
+					// so painting a weekend day (including "oof") reads as "worked".
+					const countsAsWeekendOffice =
+						countMode === "office" ? state === "office" : state !== null;
+					if (countsAsWeekendOffice) {
 						weekendOfficeCount++;
 					}
 				}
@@ -180,16 +186,21 @@ export async function readCalendarData(
 				oofCount++;
 			} else if (state === "sick") {
 				sickCount++;
+			} else if (state === "office") {
+				officeCount++;
 			}
 		}
 
 		if (days.length > 0) {
 			totalHolidayDays += holidayCount;
 
-			// Office days = weekdays minus OOF, minus penalized day types
+			// Office days depend on countMode:
+			// - "wfh":    officeDays = 5 - oofCount (- penalties). User marks WFH days.
+			// - "office": officeDays = officeCount (- penalties). User marks in-office days.
 			// Penalize ON: day type reduces officeDays (counts against you)
 			// Penalize OFF: day type reduces totalEffectiveDays (excused absence)
-			let officeDays = WEEKDAY_COUNT - oofCount;
+			let officeDays =
+				countMode === "office" ? officeCount : WEEKDAY_COUNT - oofCount;
 			let totalEffectiveDays = WEEKDAY_COUNT;
 
 			if (holidayPenalize) {
@@ -217,8 +228,11 @@ export async function readCalendarData(
 				weekNumber: weeks.length + 1,
 				days,
 				oofCount: oofCount as DaysPerWeek,
+				officeCount: officeCount as DaysPerWeek,
 				holidayCount: holidayCount as DaysPerWeek,
 				sickCount: sickCount as DaysPerWeek,
+				weekendOfficeCount:
+					weekendBonus && weekendOfficeCount > 0 ? weekendOfficeCount : 0,
 				officeDays: officeDays as DaysPerWeek,
 				totalDays: totalEffectiveDays as DaysPerWeek,
 				oofDays: oofCount as DaysPerWeek,

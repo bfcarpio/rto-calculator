@@ -103,8 +103,11 @@ export interface WeekInfo {
 	weekNumber: number;
 	days: DayInfo[];
 	oofCount: DaysPerWeek;
+	officeCount: DaysPerWeek;
 	holidayCount: DaysPerWeek;
 	sickCount: DaysPerWeek;
+	/** Weekend days marked as office/worked that counted toward officeDays via the weekend bonus. */
+	weekendOfficeCount: number;
 	officeDays: DaysPerWeek;
 	totalDays: DaysPerWeek;
 	oofDays: DaysPerWeek;

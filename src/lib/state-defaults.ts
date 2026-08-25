@@ -19,6 +19,13 @@ export const STATE_DEFAULTS: Record<string, StateMetadata> = {
 		icon: "🏠",
 		emoji: "🏠",
 	},
+	office: {
+		label: "In Office",
+		color: "#ffffff",
+		bgColor: "#117733",
+		icon: "🏢",
+		emoji: "🏢",
+	},
 	holiday: {
 		label: "Holiday",
 		color: "#3a3520",

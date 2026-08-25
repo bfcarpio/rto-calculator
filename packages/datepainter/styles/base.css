@@ -305,6 +305,13 @@
 	color: var(--datepainter-sick-text, #ffffff);
 }
 
+/* In-Office state */
+.datepainter-day--office {
+	background-color: var(--datepainter-office, #117733);
+	border-color: var(--datepainter-office-border, #0e5f28);
+	color: var(--datepainter-office-text, #ffffff);
+}
+
 /* ============================================
    Icon Positioning
    ============================================ */

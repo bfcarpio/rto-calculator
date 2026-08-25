@@ -64,6 +64,7 @@ class SettingsModal {
 	private sickPenalizeToggle: HTMLButtonElement | null = null;
 	private holidayPenalizeToggle: HTMLButtonElement | null = null;
 	private weekendBonusToggle: HTMLButtonElement | null = null;
+	private countModeToggle: HTMLButtonElement | null = null;
 	private rollingWindowInput: HTMLInputElement | null = null;
 	private bestWeeksInput: HTMLInputElement | null = null;
 	private startingWeekSelect: HTMLSelectElement | null = null;
@@ -120,6 +121,9 @@ class SettingsModal {
 		) as HTMLButtonElement | null;
 		this.weekendBonusToggle = document.getElementById(
 			"weekend-bonus-toggle",
+		) as HTMLButtonElement | null;
+		this.countModeToggle = document.getElementById(
+			"count-mode-toggle",
 		) as HTMLButtonElement | null;
 		this.rollingWindowInput = document.getElementById(
 			"rolling-window-input",
@@ -194,6 +198,9 @@ class SettingsModal {
 		this.weekendBonusToggle?.addEventListener("click", () =>
 			this.toggleWeekendBonus(),
 		);
+		this.countModeToggle?.addEventListener("click", () =>
+			this.toggleCountMode(),
+		);
 		this.rollingWindowInput?.addEventListener("change", () =>
 			this.onRollingWindowChange(),
 		);
@@ -240,6 +247,20 @@ class SettingsModal {
 
 	private toggleWeekendBonus(): void {
 		toggleBooleanSetting(this.weekendBonusToggle, "Weekend bonus");
+	}
+
+	private toggleCountMode(): void {
+		toggleBooleanSetting(this.countModeToggle, "Count mode", (newState) => {
+			settingsStore.set({
+				...settingsStore.get(),
+				countMode: newState ? "office" : "wfh",
+			});
+			window.dispatchEvent(
+				new CustomEvent("rto-count-mode-changed", {
+					detail: { countMode: newState ? "office" : "wfh" },
+				}),
+			);
+		});
 	}
 
 	private toggleRoundPercentage(): void {
@@ -436,6 +457,7 @@ class SettingsModal {
 		setToggleState(this.sickPenalizeToggle, true);
 		setToggleState(this.holidayPenalizeToggle, true);
 		setToggleState(this.weekendBonusToggle, DEFAULTS.weekendBonus);
+		setToggleState(this.countModeToggle, DEFAULTS.countMode === "office");
 		setToggleState(this.roundPercentageToggle, true);
 
 		if (this.rollingWindowInput) {
@@ -620,6 +642,7 @@ class SettingsModal {
 				? true
 				: readToggleState(this.holidayPenalizeToggle),
 			weekendBonus: readToggleState(this.weekendBonusToggle),
+			countMode: readToggleState(this.countModeToggle) ? "office" : "wfh",
 			roundPercentage: !readToggleState(this.roundPercentageToggle)
 				? true
 				: readToggleState(this.roundPercentageToggle),
@@ -694,6 +717,13 @@ class SettingsModal {
 
 			if (this.weekendBonusToggle) {
 				setToggleState(this.weekendBonusToggle, settings.weekendBonus);
+			}
+
+			if (this.countModeToggle) {
+				setToggleState(
+					this.countModeToggle,
+					(settings.countMode ?? DEFAULTS.countMode) === "office",
+				);
 			}
 
 			if (this.roundPercentageToggle) {

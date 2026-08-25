@@ -12,6 +12,7 @@ import type {
 	DateState,
 	DateString,
 } from "../../packages/datepainter/src/types";
+import { settingsStore } from "../lib/stores/settingsStore";
 import { applySelectionToDate } from "./drag-painting";
 
 /**
@@ -62,7 +63,9 @@ export function navigateKeyboard(
 }
 
 /**
- * Toggles OOF selection on a cell when Enter/Space is pressed
+ * Toggles selection on a cell when Enter/Space is pressed
+ *
+ * If already marked, clears; otherwise marks with the count-mode-appropriate state.
  *
  * @param manager - The CalendarManager instance for state mutations
  * @param date - The date string for the cell
@@ -73,9 +76,11 @@ export function toggleCellSelection(
 	date: DateString,
 	currentState: DateState | null,
 ): void {
-	if (currentState === "oof") {
+	if (currentState) {
 		applySelectionToDate(manager, date, null);
 	} else {
-		applySelectionToDate(manager, date, "oof");
+		const countMode = settingsStore.get().countMode ?? "wfh";
+		const mark: DateState = countMode === "office" ? "office" : "oof";
+		applySelectionToDate(manager, date, mark);
 	}
 }

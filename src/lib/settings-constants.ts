@@ -16,6 +16,8 @@ import type {
 
 export const SETTINGS_KEY = "rto-calculator-settings";
 
+export type CountMode = "wfh" | "office";
+
 export interface AppSettings {
 	debug: boolean;
 	saveData: boolean;
@@ -25,6 +27,7 @@ export interface AppSettings {
 	sickDaysPenalize: boolean;
 	holidayPenalize: boolean;
 	weekendBonus: boolean;
+	countMode: CountMode;
 	startingWeek: string | null;
 	defaultPattern: DayOfWeek[] | null;
 	roundPercentage: boolean;
@@ -44,6 +47,7 @@ export const DEFAULTS: AppSettings = {
 	sickDaysPenalize: true,
 	holidayPenalize: true,
 	weekendBonus: false,
+	countMode: "wfh",
 	startingWeek: null,
 	defaultPattern: null,
 	roundPercentage: true,
